@@ -26,7 +26,7 @@ public class ProductService {
     public ProductService(UniformService uniformService, StationeryService stationeryService) {
         this.uniformService = uniformService;
         this.stationeryService = stationeryService;
-
+        loadFromJson();
     }
 
     public Product registerUniform(String name, BigDecimal price, int stock, String size, String school) {
@@ -57,6 +57,17 @@ public class ProductService {
             this.size = uniform.getSize();
             this.name = uniform.getName();
             this.price = uniform.getPrice();
+        }
+    }
+
+    public void loadFromJson() {
+        SimpleList<UniformJson> loaded = FileHandler.loadListFromJson(uniformsFile, UniformJson.class);
+        loaded.resetIteration();
+        while (loaded.hasNext()) {
+            UniformJson u = loaded.next();
+            if (u != null && u.name != null && u.price != null) {
+                products.add(new Uniform(nextId++, u.name, u.price, 10, u.size, u.school));
+            }
         }
     }
 
@@ -92,10 +103,15 @@ public class ProductService {
         if (product == null) {
             return false;
         }
-        if (quantityToChange < 0 && Math.abs(quantityToChange) > product.getStock()) {
-            throw new IllegalArgumentException("No se puede reducir más stock del disponible.");
+        if (quantityToChange < 0) {
+            int amountToReduce = Math.abs(quantityToChange);
+            if (!product.hasStock(amountToReduce)) {
+                throw new IllegalArgumentException("No se puede reducir más stock del disponible.");
+            }
+            product.decreaseStock(amountToReduce);
+        } else if (quantityToChange > 0) {
+            product.increaseStock(quantityToChange);
         }
-        product.increaseStock(quantityToChange);
         return true;
     }
 

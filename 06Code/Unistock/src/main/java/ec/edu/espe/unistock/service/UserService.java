@@ -74,9 +74,7 @@ public class UserService {
         FileHandler.saveListToJson(FILE_PATH, users);
     }
 
-    /**
-     * Exporta el listado de usuarios a un archivo en formato CSV.
-     */
+   
     public void exportReportCSV(String filePath) {
         String header = "Usuario,Rol";
         SimpleList<String> rows = new SimpleList<>();
