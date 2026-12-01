@@ -8,23 +8,23 @@ package ec.edu.espe.unistock.view;
 import ec.edu.espe.unistock.model.Role;
 import ec.edu.espe.unistock.model.Sale;
 import ec.edu.espe.unistock.model.User;
-import ec.edu.espe.unistock.service.ProductService;
-import ec.edu.espe.unistock.service.SaleService;
-import ec.edu.espe.unistock.service.StationeryService;
-import ec.edu.espe.unistock.service.StockAlertService;
-import ec.edu.espe.unistock.service.UniformService;
-import ec.edu.espe.unistock.service.UserService;
+import ec.edu.espe.unistock.controller.ProductController;
+import ec.edu.espe.unistock.controller.SaleController;
+import ec.edu.espe.unistock.controller.StationeryController;
+import ec.edu.espe.unistock.controller.StockAlertController;
+import ec.edu.espe.unistock.controller.UniformController;
+import ec.edu.espe.unistock.controller.UserController;
 
 public class UniStock {
 
     private final ConsoleAdapter console = new ConsoleAdapter();
-    private final UniformService uniformService = new UniformService();
-    private final StationeryService stationeryService = new StationeryService();
-    private final StockAlertService stockAlertService = new StockAlertService();
+    private final UniformController uniformService = new UniformController();
+    private final StationeryController stationeryService = new StationeryController();
+    private final StockAlertController stockAlertService = new StockAlertController();
 
-    private final ProductService productService = new ProductService(uniformService, stationeryService);
-    private final SaleService saleService = new SaleService(productService);
-    private final UserService userService = new UserService();
+    private final ProductController productService = new ProductController(uniformService, stationeryService);
+    private final SaleController saleService = new SaleController(productService);
+    private final UserController userService = new UserController();
 
     private final ProductMenuView productMenuView = new ProductMenuView(productService, console);
     private final CatalogMenuView catalogMenuView = new CatalogMenuView(uniformService, stationeryService, console);

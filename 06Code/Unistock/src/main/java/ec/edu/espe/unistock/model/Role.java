@@ -2,9 +2,9 @@ package ec.edu.espe.unistock.model;
 
 /**
  *
- * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
+ * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs,
+ * @ESPE
  */
-
 public enum Role {
     ADMINISTRATOR("Administrador", true, true, true),
     SALESPERSON("Vendedor", false, true, false),

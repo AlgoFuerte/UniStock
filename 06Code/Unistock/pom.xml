@@ -40,6 +40,6 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>21</maven.compiler.release>
-        <exec.mainClass>ec.edu.espe.unistock.view.UniStock</exec.mainClass>
+        <exec.mainClass>ec.edu.espe.unistock.view.FrmSplashScreen</exec.mainClass>
     </properties>
 </project>

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "category": "UNIFORM",
+    "name": "camisa polo",
+    "price": 12,
+    "stock": 10,
+    "size": "M",
+    "school": "Conocoto"
+  },
+  {
+    "id": 2,
+    "category": "UNIFORM",
+    "name": "Camisa Polo",
+    "price": 12,
+    "stock": 10,
+    "size": "M",
+    "school": "Conocoto"
+  }
+]

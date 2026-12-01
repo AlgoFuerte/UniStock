@@ -1,4 +1,4 @@
-package ec.edu.espe.unistock.service;
+package ec.edu.espe.unistock.controller;
 
 /**
  *
@@ -10,12 +10,12 @@ import ec.edu.espe.unistock.model.User;
 import ec.edu.espe.unistock.structure.FileHandler;
 import ec.edu.espe.unistock.structure.SimpleList;
 
-public class UserService {
+public class UserController {
 
     private static final String FILE_PATH = "users.json";
     private final SimpleList<User> users;
 
-    public UserService() {
+    public UserController() {
         SimpleList<User> loadedUsers = FileHandler.loadListFromJson(FILE_PATH, User.class);
         if (loadedUsers == null || loadedUsers.isEmpty()) {
             this.users = new SimpleList<>();
@@ -74,7 +74,6 @@ public class UserService {
         FileHandler.saveListToJson(FILE_PATH, users);
     }
 
-   
     public void exportReportCSV(String filePath) {
         String header = "Usuario,Rol";
         SimpleList<String> rows = new SimpleList<>();

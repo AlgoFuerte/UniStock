@@ -62,6 +62,13 @@ public class SimpleList<T> {
         size--;
     }
 
+    public void clear() {
+        head = null;
+        tail = null;
+        cursor = null;
+        size = 0;
+    }
+
     public void resetIteration() {
         cursor = head;
     }
@@ -72,7 +79,7 @@ public class SimpleList<T> {
 
     public T next() {
         if (cursor == null) {
-            throw new NoSuchElementException("No hay mas elementos.");
+            throw new NoSuchElementException("No hay más elementos.");
         }
         T data = cursor.data;
         cursor = cursor.next;

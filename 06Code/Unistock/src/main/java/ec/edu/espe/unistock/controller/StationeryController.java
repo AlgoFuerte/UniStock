@@ -1,4 +1,4 @@
-package ec.edu.espe.unistock.service;
+package ec.edu.espe.unistock.controller;
 
 /**
  *
@@ -8,7 +8,7 @@ package ec.edu.espe.unistock.service;
 import ec.edu.espe.unistock.structure.FileHandler;
 import ec.edu.espe.unistock.structure.SimpleList;
 
-public class StationeryService {
+public class StationeryController {
 
     private final SimpleList<String> registeredBrands;
     private final SimpleList<String> registeredTypes;
@@ -16,7 +16,7 @@ public class StationeryService {
     private final String brandsFile = "brands.json";
     private final String typesFile = "types.json";
 
-    public StationeryService() {
+    public StationeryController() {
         this.registeredBrands = FileHandler.loadList(brandsFile);
         this.registeredTypes = FileHandler.loadList(typesFile);
     }

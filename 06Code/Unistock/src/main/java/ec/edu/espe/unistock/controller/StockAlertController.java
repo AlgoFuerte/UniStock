@@ -1,4 +1,4 @@
-package ec.edu.espe.unistock.service;
+package ec.edu.espe.unistock.controller;
 
 /**
  *
@@ -8,15 +8,15 @@ package ec.edu.espe.unistock.service;
 import ec.edu.espe.unistock.model.Product;
 import ec.edu.espe.unistock.structure.SimpleList;
 
-public class StockAlertService {
+public class StockAlertController {
 
     private int threshold;
 
-    public StockAlertService() {
+    public StockAlertController() {
         this.threshold = 5;
     }
 
-    public StockAlertService(int threshold) {
+    public StockAlertController(int threshold) {
         this.threshold = threshold;
     }
 

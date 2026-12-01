@@ -7,17 +7,17 @@ package ec.edu.espe.unistock.view;
  */
 import ec.edu.espe.unistock.model.Product;
 import ec.edu.espe.unistock.model.ProductCategory;
-import ec.edu.espe.unistock.service.ProductService;
+import ec.edu.espe.unistock.controller.ProductController;
 import ec.edu.espe.unistock.structure.SimpleList;
 
 import java.math.BigDecimal;
 
 public class ProductMenuView {
 
-    private final ProductService productService;
+    private final ProductController productService;
     private final ConsoleAdapter console;
 
-    public ProductMenuView(ProductService productService, ConsoleAdapter console) {
+    public ProductMenuView(ProductController productService, ConsoleAdapter console) {
         this.productService = productService;
         this.console = console;
     }

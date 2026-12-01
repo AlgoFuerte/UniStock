@@ -21,13 +21,21 @@ public class Sale {
     private final SimpleList<SaleDetail> items = new SimpleList<>();
 
     public Sale(int id, User seller) {
+        this(id, LocalDateTime.now(), seller);
+    }
+
+    public Sale(int id, LocalDateTime date, User seller) {
         this.id = id;
         this.seller = seller;
-        this.date = LocalDateTime.now();
+        this.date = (date != null) ? date : LocalDateTime.now();
     }
 
     public void addItem(SaleDetail item) {
         items.add(item);
+    }
+
+    public void removeItem(SaleDetail item) {
+        items.remove(item);
     }
 
     public BigDecimal subtotal() {
@@ -44,7 +52,7 @@ public class Sale {
     }
 
     public BigDecimal total() {
-        return subtotal().add(tax());
+        return subtotal().add(tax()).setScale(2, RoundingMode.HALF_UP);
     }
 
     public BigDecimal getTotal() {

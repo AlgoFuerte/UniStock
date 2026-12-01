@@ -5,16 +5,16 @@ package ec.edu.espe.unistock.view;
  * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
  */
 
-import ec.edu.espe.unistock.service.StationeryService;
-import ec.edu.espe.unistock.service.UniformService;
+import ec.edu.espe.unistock.controller.StationeryController;
+import ec.edu.espe.unistock.controller.UniformController;
 
 public class CatalogMenuView {
 
-    private final UniformService uniformService;
-    private final StationeryService stationeryService;
+    private final UniformController uniformService;
+    private final StationeryController stationeryService;
     private final ConsoleAdapter console;
 
-    public CatalogMenuView(UniformService uniformService, StationeryService stationeryService, ConsoleAdapter console) {
+    public CatalogMenuView(UniformController uniformService, StationeryController stationeryService, ConsoleAdapter console) {
         this.uniformService = uniformService;
         this.stationeryService = stationeryService;
         this.console = console;

@@ -1,4 +1,4 @@
-package ec.edu.espe.unistock.service;
+package ec.edu.espe.unistock.controller;
 
 /**
  *
@@ -8,7 +8,7 @@ package ec.edu.espe.unistock.service;
 import ec.edu.espe.unistock.structure.FileHandler;
 import ec.edu.espe.unistock.structure.SimpleList;
 
-public class UniformService {
+public class UniformController {
 
     private final SimpleList<String> registeredSizes;
     private final SimpleList<String> registeredSchools;
@@ -16,7 +16,7 @@ public class UniformService {
     private final String sizesFile = "sizes.json";
     private final String schoolsFile = "schools.json";
 
-    public UniformService() {
+    public UniformController() {
         this.registeredSizes = FileHandler.loadList(sizesFile);
         this.registeredSchools = FileHandler.loadList(schoolsFile);
     }
