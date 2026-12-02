@@ -134,9 +134,25 @@ public class FrmLogIn extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnLogInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogInActionPerformed
-       FrmUniStockApp frmUniStockApp = new FrmUniStockApp();
-       this.setVisible(false);
-       frmUniStockApp.setVisible(true);
+      String username = txtUserName.getText().trim();
+        String password = new String(pwdPassword.getPassword());
+        if (username.isEmpty() || password.isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Ingrese usuario y contraseña.",
+                    "Aviso", javax.swing.JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+        ec.edu.espe.unistock.model.User user = ec.edu.espe.unistock.controller.Session
+                .getUserController().authenticate(username, password);
+        if (user == null) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Usuario o contraseña incorrectos.",
+                    "Error", javax.swing.JOptionPane.ERROR_MESSAGE);
+            pwdPassword.setText("");
+            return;
+        }
+        ec.edu.espe.unistock.controller.Session.setCurrentUser(user);
+        FrmUniStockApp frmUniStockApp = new FrmUniStockApp();
+        this.setVisible(false);
+        frmUniStockApp.setVisible(true);
     }//GEN-LAST:event_btnLogInActionPerformed
 
     /**

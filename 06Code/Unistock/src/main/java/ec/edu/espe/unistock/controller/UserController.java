@@ -2,36 +2,56 @@ package ec.edu.espe.unistock.controller;
 
 /**
  *
- * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
+- @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
  */
 
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Filters;
 import ec.edu.espe.unistock.model.Role;
 import ec.edu.espe.unistock.model.User;
 import ec.edu.espe.unistock.structure.FileHandler;
+import ec.edu.espe.unistock.structure.MongoConnection;
 import ec.edu.espe.unistock.structure.SimpleList;
+import org.bson.Document;
 
 public class UserController {
 
     private static final String FILE_PATH = "users.json";
-    private final SimpleList<User> users;
+    private static final String COLLECTION = "Usuario";
+
+    private final SimpleList<User> users = new SimpleList<>();
+    private final MongoCollection<Document> collection;
 
     public UserController() {
-        SimpleList<User> loadedUsers = FileHandler.loadListFromJson(FILE_PATH, User.class);
-        if (loadedUsers == null || loadedUsers.isEmpty()) {
-            this.users = new SimpleList<>();
-            this.users.add(new User("admin", "admin123", Role.ADMINISTRATOR));
-            saveUsers();
+        this.collection = MongoConnection.getCollection(COLLECTION);
+        if (collection != null) {
+            loadFromMongo();
         } else {
-            this.users = loadedUsers;
+            loadFromJson();
         }
+        if (users.isEmpty()) {
+            User admin = new User("admin", "admin123", Role.ADMINISTRATOR);
+            users.add(admin);
+            persistNew(admin);
+        }
+    }
+
+    public boolean isUsingMongo() {
+        return collection != null;
     }
 
     public void registerUser(String username, String password, Role role) {
         if (findByUsername(username) != null) {
             throw new IllegalArgumentException("El usuario ya existe.");
         }
-        users.add(new User(username, password, role));
-        saveUsers();
+        User user = new User(username, password, role);
+        users.add(user);
+        try {
+            persistNew(user);
+        } catch (RuntimeException ex) {
+            users.remove(user);
+            throw ex;
+        }
     }
 
     public boolean remove(String username) {
@@ -39,8 +59,13 @@ public class UserController {
         if (user == null) {
             return false;
         }
+        if (collection != null) {
+            collection.deleteOne(Filters.eq("username", user.getUsername()));
+        }
         users.remove(user);
-        saveUsers();
+        if (collection == null) {
+            saveJson();
+        }
         return true;
     }
 
@@ -70,10 +95,6 @@ public class UserController {
         return users;
     }
 
-    private void saveUsers() {
-        FileHandler.saveListToJson(FILE_PATH, users);
-    }
-
     public void exportReportCSV(String filePath) {
         String header = "Usuario,Rol";
         SimpleList<String> rows = new SimpleList<>();
@@ -81,10 +102,72 @@ public class UserController {
         users.resetIteration();
         while (users.hasNext()) {
             User u = users.next();
-            String row = String.format("%s,%s", u.getUsername(), u.getRole());
-            rows.add(row);
+            rows.add(String.format("%s,%s", u.getUsername(), u.getRole()));
         }
 
         FileHandler.exportToCSV(filePath, header, rows);
+    }
+
+    private void persistNew(User user) {
+        if (collection != null) {
+            collection.insertOne(new Document("username", user.getUsername())
+                    .append("password", user.getPassword())
+                    .append("role", user.getRole().name()));
+        } else {
+            saveJson();
+        }
+    }
+
+    private void saveJson() {
+        FileHandler.saveListToJson(FILE_PATH, users);
+    }
+
+    private void loadFromJson() {
+        SimpleList<User> loaded = FileHandler.loadListFromJson(FILE_PATH, User.class);
+        if (loaded == null) {
+            return;
+        }
+        loaded.resetIteration();
+        while (loaded.hasNext()) {
+            users.add(loaded.next());
+        }
+    }
+
+    private void loadFromMongo() {
+        for (Document doc : collection.find()) {
+            try {
+                String username = firstString(doc, "username", "usuario", "user");
+                String password = firstString(doc, "password", "contrasena", "contraseña", "clave");
+                String roleText = firstString(doc, "role", "rol");
+                Role role = parseRole(roleText);
+                if (username != null && password != null && findByUsername(username) == null) {
+                    users.add(new User(username, password, role));
+                }
+            } catch (IllegalArgumentException ex) {
+                System.err.println("Usuario ignorado: " + ex.getMessage());
+            }
+        }
+    }
+
+    private static String firstString(Document doc, String... keys) {
+        for (String key : keys) {
+            Object value = doc.get(key);
+            if (value != null) {
+                return value.toString();
+            }
+        }
+        return null;
+    }
+
+    private static Role parseRole(String text) {
+        if (text == null) {
+            return Role.CUSTOMER;
+        }
+        for (Role r : Role.values()) {
+            if (r.name().equalsIgnoreCase(text.trim()) || r.getLabel().equalsIgnoreCase(text.trim())) {
+                return r;
+            }
+        }
+        return Role.CUSTOMER;
     }
 }
