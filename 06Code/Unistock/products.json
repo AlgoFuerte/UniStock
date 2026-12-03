@@ -1,20 +1,11 @@
 [
   {
-    "id": 1,
-    "category": "UNIFORM",
-    "name": "camisa polo",
-    "price": 12,
-    "stock": 4,
-    "size": "M",
-    "school": "Conocoto"
-  },
-  {
-    "id": 2,
-    "category": "UNIFORM",
-    "name": "Camisa Polo",
-    "price": 12,
-    "stock": 9,
-    "size": "M",
-    "school": "Conocoto"
+    "id": 3,
+    "category": "STATIONERY",
+    "name": "La Odisea",
+    "price": 15.59,
+    "stock": 13,
+    "brand": "Bic",
+    "type": "Libros"
   }
 ]

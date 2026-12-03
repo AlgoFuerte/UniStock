@@ -8,6 +8,15 @@ package ec.edu.espe.unistock.view;
  *
  * @author Francisco Demera, Bytes & Fabric Devs, @ESPE
  */
+import ec.edu.espe.unistock.controller.ProductController;
+import ec.edu.espe.unistock.controller.SaleController;
+import ec.edu.espe.unistock.controller.StationeryController;
+import ec.edu.espe.unistock.controller.UniformController;
+import ec.edu.espe.unistock.model.Sale;
+import ec.edu.espe.unistock.structure.SimpleList;
+import java.time.format.DateTimeFormatter;
+import javax.swing.table.DefaultTableModel;
+
 public class FrmSales extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmSales.class.getName());
@@ -15,9 +24,46 @@ public class FrmSales extends javax.swing.JFrame {
     /**
      * Creates new form FrmSales
      */
+        private final SaleController saleController;
+
     public FrmSales() {
-        initComponents();
+        this(new SaleController(new ProductController(new UniformController(), new StationeryController())));
     }
+
+    public FrmSales(SaleController saleController) {
+        initComponents();
+        this.saleController = saleController;
+        jTable1.setBackground(new java.awt.Color(244, 248, 252));
+        jTable1.setForeground(new java.awt.Color(15, 23, 42));
+        jTable1.setFont(new java.awt.Font("Georgia", 0, 12));
+        loadSalesTable();
+    }
+
+    private void loadSalesTable() {
+        DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
+        model.setRowCount(0);
+
+        SimpleList<Sale> sales = saleController.getSales();
+        if (sales == null) {
+            return;
+        }
+
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        sales.resetIteration();
+        while (sales.hasNext()) {
+            Sale s = sales.next();
+            String sellerName = (s.getSeller() != null) ? s.getSeller().getUsername() : "admin";
+            String formattedDate = (s.getDate() != null) ? s.getDate().format(fmt) : "-";
+
+            model.addRow(new Object[]{
+                "Venta #" + s.getId(),
+                formattedDate,
+                sellerName,
+                String.format("$%.2f", s.total())
+            });
+        }
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
