@@ -4,7 +4,7 @@
     "category": "UNIFORM",
     "name": "camisa polo",
     "price": 12,
-    "stock": 10,
+    "stock": 4,
     "size": "M",
     "school": "Conocoto"
   },
@@ -13,7 +13,7 @@
     "category": "UNIFORM",
     "name": "Camisa Polo",
     "price": 12,
-    "stock": 10,
+    "stock": 9,
     "size": "M",
     "school": "Conocoto"
   }

@@ -1,42 +1,31 @@
 package ec.edu.espe.unistock.controller;
 
+import ec.edu.espe.unistock.structure.SimpleList;
+
 /**
  *
  * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
  */
-
-import ec.edu.espe.unistock.structure.FileHandler;
-import ec.edu.espe.unistock.structure.SimpleList;
-
 public class UniformController {
 
-    private final SimpleList<String> registeredSizes;
-    private final SimpleList<String> registeredSchools;
-
-    private final String sizesFile = "sizes.json";
-    private final String schoolsFile = "schools.json";
+    private final CatalogController catalogController;
 
     public UniformController() {
-        this.registeredSizes = FileHandler.loadList(sizesFile);
-        this.registeredSchools = FileHandler.loadList(schoolsFile);
+        this.catalogController = new CatalogController();
     }
 
     public void registerSize(String size) {
-        if (size != null && !size.trim().isEmpty() && !existsSize(size)) {
-            registeredSizes.add(size.trim().toUpperCase());
-            FileHandler.saveList(sizesFile, registeredSizes);
-        }
+        catalogController.addByIndex(3, size);
     }
 
     public boolean existsSize(String size) {
         if (size == null) {
             return false;
         }
-
-        registeredSizes.resetIteration();
-        while (registeredSizes.hasNext()) {
-            String currentSize = registeredSizes.next();
-            if (currentSize.equalsIgnoreCase(size.trim())) {
+        SimpleList<String> list = catalogController.getByIndex(3);
+        list.resetIteration();
+        while (list.hasNext()) {
+            if (list.next().equalsIgnoreCase(size.trim())) {
                 return true;
             }
         }
@@ -44,21 +33,17 @@ public class UniformController {
     }
 
     public void registerSchool(String school) {
-        if (school != null && !school.trim().isEmpty() && !existsSchool(school)) {
-            registeredSchools.add(school.trim());
-            FileHandler.saveList(schoolsFile, registeredSchools);
-        }
+        catalogController.addByIndex(2, school);
     }
 
     public boolean existsSchool(String school) {
         if (school == null) {
             return false;
         }
-
-        registeredSchools.resetIteration();
-        while (registeredSchools.hasNext()) {
-            String currentSchool = registeredSchools.next();
-            if (currentSchool.equalsIgnoreCase(school.trim())) {
+        SimpleList<String> list = catalogController.getByIndex(2);
+        list.resetIteration();
+        while (list.hasNext()) {
+            if (list.next().equalsIgnoreCase(school.trim())) {
                 return true;
             }
         }
@@ -66,10 +51,10 @@ public class UniformController {
     }
 
     public SimpleList<String> getRegisteredSizes() {
-        return registeredSizes;
+        return catalogController.getByIndex(3);
     }
 
     public SimpleList<String> getRegisteredSchools() {
-        return registeredSchools;
+        return catalogController.getByIndex(2);
     }
 }

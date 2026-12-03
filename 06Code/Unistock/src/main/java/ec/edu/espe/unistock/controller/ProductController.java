@@ -1,20 +1,24 @@
 package ec.edu.espe.unistock.controller;
 
-/**
- *
- * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs,
- * @ESPE
- */
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
 import ec.edu.espe.unistock.model.Product;
 import ec.edu.espe.unistock.model.ProductCategory;
 import ec.edu.espe.unistock.model.Stationery;
 import ec.edu.espe.unistock.model.Uniform;
 import ec.edu.espe.unistock.structure.FileHandler;
+import ec.edu.espe.unistock.structure.MongoConnection;
 import ec.edu.espe.unistock.structure.SimpleList;
 import java.io.File;
 import java.math.BigDecimal;
 import java.util.Locale;
+import org.bson.Document;
 
+/**
+ *
+ * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
+ */
 public class ProductController {
 
     private final SimpleList<Product> products = new SimpleList<>();
@@ -28,39 +32,102 @@ public class ProductController {
     public ProductController(UniformController uniformService, StationeryController stationeryService) {
         this.uniformService = uniformService;
         this.stationeryService = stationeryService;
-        loadFromJson();
+        loadProducts();
     }
 
     public Product registerUniform(String name, BigDecimal price, int stock, String size, String school) {
         if (!uniformService.existsSize(size)) {
-            System.out.println("Error: La talla '" + size + "' no existe en el catálogo de uniformes.");
-            return null;
+            throw new IllegalArgumentException("La talla '" + size + "' no existe en el catálogo.");
         }
         if (!uniformService.existsSchool(school)) {
-            System.out.println("Error: El colegio '" + school + "' no existe en el catálogo de uniformes.");
-            return null;
+            throw new IllegalArgumentException("La institución '" + school + "' no existe en el catálogo.");
         }
 
         Product product = new Uniform(nextId++, name, price, stock, size, school);
         products.add(product);
         saveProducts();
+        insertProductToMongo(product);
         return product;
     }
 
     public Product registerStationery(String name, BigDecimal price, int stock, String brand, String type) {
         if (!stationeryService.existsBrand(brand)) {
-            System.out.println("Error: La marca '" + brand + "' no existe en el catálogo de papelería.");
-            return null;
+            throw new IllegalArgumentException("La marca '" + brand + "' no existe en el catálogo.");
         }
         if (!stationeryService.existsType(type)) {
-            System.out.println("Error: El tipo '" + type + "' no existe en el catálogo de papelería.");
-            return null;
+            throw new IllegalArgumentException("El material/tipo '" + type + "' no existe en el catálogo.");
         }
 
         Product product = new Stationery(nextId++, name, price, stock, brand, type);
         products.add(product);
         saveProducts();
+        insertProductToMongo(product);
         return product;
+    }
+
+    private void insertProductToMongo(Product product) {
+        try {
+            Document doc = new Document("id", product.getId())
+                    .append("category", product.getCategory().name())
+                    .append("name", product.getName())
+                    .append("price", product.getPrice().doubleValue())
+                    .append("stock", product.getStock());
+
+            if (product instanceof Uniform u) {
+                doc.append("size", u.getSize()).append("school", u.getSchool());
+                MongoCollection<Document> uCol = MongoConnection.getCollection("uniforms");
+                if (uCol != null) {
+                    uCol.insertOne(new Document(doc));
+                }
+            } else if (product instanceof Stationery s) {
+                doc.append("brand", s.getBrand()).append("type", s.getType());
+                MongoCollection<Document> sCol = MongoConnection.getCollection("stationery");
+                if (sCol != null) {
+                    sCol.insertOne(new Document(doc));
+                }
+            }
+
+            MongoCollection<Document> pCol = MongoConnection.getCollection("products");
+            if (pCol != null) {
+                pCol.insertOne(doc);
+            }
+        } catch (Exception e) {
+            System.err.println("Aviso MongoDB productos: " + e.getMessage());
+        }
+    }
+
+    private void loadProducts() {
+        try {
+            MongoCollection<Document> pCol = MongoConnection.getCollection("products");
+            if (pCol != null && pCol.countDocuments() > 0) {
+                for (Document doc : pCol.find()) {
+                    int id = doc.getInteger("id", nextId);
+                    if (id >= nextId) {
+                        nextId = id + 1;
+                    }
+                    String category = doc.getString("category");
+                    String name = doc.getString("name");
+                    Object rawPrice = doc.get("price");
+                    BigDecimal price = rawPrice != null ? new BigDecimal(rawPrice.toString()) : BigDecimal.ZERO;
+                    int stock = doc.getInteger("stock", 0);
+
+                    if ("STATIONERY".equalsIgnoreCase(category)) {
+                        String brand = doc.getString("brand") != null ? doc.getString("brand") : "Genérica";
+                        String type = doc.getString("type") != null ? doc.getString("type") : "General";
+                        products.add(new Stationery(id, name, price, stock, brand, type));
+                    } else {
+                        String size = doc.getString("size") != null ? doc.getString("size") : "M";
+                        String school = doc.getString("school") != null ? doc.getString("school") : "General";
+                        products.add(new Uniform(id, name, price, stock, size, school));
+                    }
+                }
+                saveProducts();
+                return;
+            }
+        } catch (Exception e) {
+            System.err.println("Aviso al cargar productos de MongoDB: " + e.getMessage());
+        }
+        loadFromJson();
     }
 
     private static class UniformJson {
@@ -174,6 +241,13 @@ public class ProductController {
             product.increaseStock(quantityToChange);
         }
         saveProducts();
+        try {
+            MongoCollection<Document> pCol = MongoConnection.getCollection("products");
+            if (pCol != null) {
+                pCol.updateOne(Filters.eq("id", productId), Updates.set("stock", product.getStock()));
+            }
+        } catch (Exception ignored) {
+        }
         return true;
     }
 
@@ -184,6 +258,18 @@ public class ProductController {
         }
         products.remove(product);
         saveProducts();
+        try {
+            MongoCollection<Document> pCol = MongoConnection.getCollection("products");
+            if (pCol != null) {
+                pCol.deleteOne(Filters.eq("id", id));
+            }
+            MongoCollection<Document> subCol = MongoConnection.getCollection(
+                    product instanceof Uniform ? "uniforms" : "stationery");
+            if (subCol != null) {
+                subCol.deleteOne(Filters.eq("id", id));
+            }
+        } catch (Exception ignored) {
+        }
         return true;
     }
 

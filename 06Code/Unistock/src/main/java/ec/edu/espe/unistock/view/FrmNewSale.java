@@ -98,6 +98,7 @@ import javax.swing.table.DefaultTableModel;
         buttonGroup1 = new javax.swing.ButtonGroup();
         jScrollPane3 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
+        jPanel4 = new javax.swing.JPanel();
         lblTitleSale = new javax.swing.JLabel();
         jPanel1 = new javax.swing.JPanel();
         txtSaleSearch = new javax.swing.JTextField();
@@ -134,22 +135,27 @@ import javax.swing.table.DefaultTableModel;
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        lblTitleSale.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jPanel4.setBackground(new java.awt.Color(232, 241, 248));
+
+        lblTitleSale.setFont(new java.awt.Font("Georgia", 1, 24)); // NOI18N
+        lblTitleSale.setForeground(new java.awt.Color(15, 23, 42));
         lblTitleSale.setText("Nueva Venta");
 
-        jPanel1.setBackground(new java.awt.Color(10, 35, 81));
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
 
         txtSaleSearch.setBackground(new java.awt.Color(25, 60, 125));
         txtSaleSearch.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
+        txtSaleSearch.setForeground(new java.awt.Color(255, 255, 255));
         txtSaleSearch.setText("Buscar Producto");
         txtSaleSearch.addActionListener(this::txtSaleSearchActionPerformed);
 
         btnAddToCart.setBackground(new java.awt.Color(25, 60, 125));
         btnAddToCart.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
+        btnAddToCart.setForeground(new java.awt.Color(255, 255, 255));
         btnAddToCart.setText("Add");
         btnAddToCart.addActionListener(this::btnAddToCartActionPerformed);
 
-        tblAvailableProducts.setBackground(new java.awt.Color(25, 60, 125));
+        tblAvailableProducts.setBackground(new java.awt.Color(244, 248, 252));
         tblAvailableProducts.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
         tblAvailableProducts.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -162,7 +168,8 @@ import javax.swing.table.DefaultTableModel;
                 "ID", "Producto", "Precio", "Stock"
             }
         ));
-        tblAvailableProducts.setSelectionBackground(new java.awt.Color(0, 0, 0));
+        tblAvailableProducts.setSelectionBackground(new java.awt.Color(25, 60, 125));
+        tblAvailableProducts.setSelectionForeground(new java.awt.Color(255, 255, 255));
         jScrollPane1.setViewportView(tblAvailableProducts);
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
@@ -182,12 +189,12 @@ import javax.swing.table.DefaultTableModel;
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                        .addComponent(txtSaleSearch)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(txtSaleSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 1, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnAddToCart))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 259, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 259, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -195,27 +202,26 @@ import javax.swing.table.DefaultTableModel;
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(18, 18, 18)
+                .addGap(28, 28, 28)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtSaleSearch, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnAddToCart))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 203, Short.MAX_VALUE))
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
-        jPanel3.setBackground(new java.awt.Color(10, 35, 81));
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setForeground(new java.awt.Color(15, 23, 42));
         jLabel1.setText("Venta");
 
-        jTable1.setBackground(new java.awt.Color(25, 60, 125));
+        jTable1.setBackground(new java.awt.Color(244, 248, 252));
         jTable1.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
-        jTable1.setForeground(new java.awt.Color(255, 255, 255));
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -224,7 +230,9 @@ import javax.swing.table.DefaultTableModel;
                 "Producto", "Cant.", "Subtotal"
             }
         ));
-        jTable1.setSelectionBackground(new java.awt.Color(0, 0, 0));
+        jTable1.setGridColor(new java.awt.Color(210, 224, 240));
+        jTable1.setSelectionBackground(new java.awt.Color(25, 60, 125));
+        jTable1.setSelectionForeground(new java.awt.Color(255, 255, 255));
         jTable1.setShowHorizontalLines(true);
         jScrollPane2.setViewportView(jTable1);
 
@@ -241,27 +249,27 @@ import javax.swing.table.DefaultTableModel;
         jButton4.addActionListener(this::jButton4ActionPerformed);
 
         jLabel2.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setForeground(new java.awt.Color(15, 23, 42));
         jLabel2.setText("Subtotal");
 
         jLabel3.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
-        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setForeground(new java.awt.Color(15, 23, 42));
         jLabel3.setText("IVA");
 
         lblTotalTitle.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
-        lblTotalTitle.setForeground(new java.awt.Color(255, 255, 255));
+        lblTotalTitle.setForeground(new java.awt.Color(15, 23, 42));
         lblTotalTitle.setText("Total");
 
         lblSaleSubtotal.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
-        lblSaleSubtotal.setForeground(new java.awt.Color(255, 255, 255));
+        lblSaleSubtotal.setForeground(new java.awt.Color(15, 23, 42));
         lblSaleSubtotal.setText("$0.00");
 
         lblSaleTax.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
-        lblSaleTax.setForeground(new java.awt.Color(255, 255, 255));
+        lblSaleTax.setForeground(new java.awt.Color(15, 23, 42));
         lblSaleTax.setText("$0.00");
 
         lblSaleTotal.setFont(new java.awt.Font("Georgia", 1, 12)); // NOI18N
-        lblSaleTotal.setForeground(new java.awt.Color(255, 255, 255));
+        lblSaleTotal.setForeground(new java.awt.Color(15, 23, 42));
         lblSaleTotal.setText("$0.00");
 
         btnMainMenu.setBackground(new java.awt.Color(25, 60, 125));
@@ -331,35 +339,48 @@ import javax.swing.table.DefaultTableModel;
                     .addComponent(jButton4))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnMainMenu)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(11, Short.MAX_VALUE))
+        );
+
+        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
+        jPanel4.setLayout(jPanel4Layout);
+        jPanel4Layout.setHorizontalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(14, 14, 14)
+                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(jPanel4Layout.createSequentialGroup()
+                        .addGap(27, 27, 27)
+                        .addComponent(lblTitleSale, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(36, Short.MAX_VALUE))
+        );
+        jPanel4Layout.setVerticalGroup(
+            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addGap(25, 25, 25)
+                .addComponent(lblTitleSale)
+                .addGap(18, 18, 18)
+                .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(34, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(23, 23, 23)
-                        .addComponent(lblTitleSale, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(47, Short.MAX_VALUE))
+            .addComponent(jPanel4, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addComponent(lblTitleSale)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                .addContainerGap(53, Short.MAX_VALUE))
+                .addComponent(jPanel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 0, Short.MAX_VALUE))
         );
 
         pack();
@@ -409,7 +430,6 @@ import javax.swing.table.DefaultTableModel;
 
         try {
             saleController.confirmSale(currentSale);
-            productController.updateStock(0, 0);
 
             JOptionPane.showMessageDialog(this,
                     "Venta #" + currentSale.getId() + " registrada.\nTotal: $" + currentSale.total(),
@@ -479,6 +499,7 @@ import javax.swing.table.DefaultTableModel;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;

@@ -37,6 +37,46 @@ public class FrmSplashScreen extends javax.swing.JFrame {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel() {
+            @Override
+            protected void paintComponent(java.awt.Graphics g) {
+                java.awt.Graphics2D g2 = (java.awt.Graphics2D) g.create();
+                g2.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
+                int w = getWidth(), h = getHeight();
+                int size = Math.min(w, h) - 10;
+                int x = (w - size) / 2, y = (h - size) / 2;
+
+                g2.setColor(new java.awt.Color(30, 64, 124));
+                g2.fill(new java.awt.geom.RoundRectangle2D.Double(x, y, size, size, size * 0.26, size * 0.26));
+
+                double uW = size * 0.44, uH = size * 0.48;
+                double uX = x + (size - uW) / 2.0, uY = y + size * 0.27;
+                float strokeW = (float) (size * 0.13);
+                g2.setColor(java.awt.Color.WHITE);
+                g2.setStroke(new java.awt.BasicStroke(strokeW, java.awt.BasicStroke.CAP_BUTT, java.awt.BasicStroke.JOIN_ROUND));
+                g2.drawLine((int) uX, (int) uY, (int) uX, (int) (uY + uH * 0.52));
+                g2.drawLine((int) (uX + uW), (int) uY, (int) (uX + uW), (int) (uY + uH * 0.52));
+                g2.draw(new java.awt.geom.Arc2D.Double(uX, uY + uH * 0.04, uW, uH * 0.96, 180, 180, java.awt.geom.Arc2D.OPEN));
+
+                g2.setColor(new java.awt.Color(10, 35, 81));
+                float[] dash = {Math.max(3f, size * 0.035f), Math.max(3f, size * 0.03f)};
+                g2.setStroke(new java.awt.BasicStroke(Math.max(1.5f, size * 0.016f), java.awt.BasicStroke.CAP_ROUND, java.awt.BasicStroke.JOIN_ROUND, 10f, dash, 0f));
+                g2.drawLine((int) uX, (int) (uY + 2), (int) uX, (int) (uY + uH * 0.52));
+                g2.drawLine((int) (uX + uW), (int) (uY + 2), (int) (uX + uW), (int) (uY + uH * 0.52));
+                g2.draw(new java.awt.geom.Arc2D.Double(uX, uY + uH * 0.04, uW, uH * 0.96, 180, 180, java.awt.geom.Arc2D.OPEN));
+
+                double bSize = size * 0.20;
+                double bX = uX + uW - bSize / 2.0, bY = uY - bSize * 0.45;
+                g2.setColor(new java.awt.Color(10, 35, 81));
+                g2.fill(new java.awt.geom.RoundRectangle2D.Double(bX, bY, bSize, bSize, bSize * 0.35, bSize * 0.35));
+                g2.setColor(new java.awt.Color(242, 180, 59));
+                g2.setStroke(new java.awt.BasicStroke((float) (size * 0.042)));
+                g2.draw(new java.awt.geom.RoundRectangle2D.Double(bX, bY, bSize, bSize, bSize * 0.35, bSize * 0.35));
+
+                g2.dispose();
+            }
+        }
+        ;
 
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
@@ -54,7 +94,7 @@ public class FrmSplashScreen extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setBackground(new java.awt.Color(255, 255, 255));
 
-        jPanel1.setBackground(new java.awt.Color(10, 35, 81));
+        jPanel1.setBackground(new java.awt.Color(30, 64, 124));
 
         jLabel3.setFont(new java.awt.Font("Georgia", 1, 24)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
@@ -64,20 +104,20 @@ public class FrmSplashScreen extends javax.swing.JFrame {
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(85, 85, 85)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(jLabel3)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(84, 84, 84))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(15, 15, 15)
+                .addGap(14, 14, 14)
                 .addComponent(jLabel3)
-                .addContainerGap(15, Short.MAX_VALUE))
+                .addContainerGap(16, Short.MAX_VALUE))
         );
 
-        jPanel3.setBackground(new java.awt.Color(10, 35, 81));
+        jPanel3.setBackground(new java.awt.Color(30, 64, 124));
 
         btnContinue.setFont(new java.awt.Font("Georgia", 1, 14)); // NOI18N
         btnContinue.setText("Continuar");
@@ -111,32 +151,49 @@ public class FrmSplashScreen extends javax.swing.JFrame {
         jLabel4.setFont(new java.awt.Font("Georgia", 0, 24)); // NOI18N
         jLabel4.setText("(C)");
 
+        jPanel5.setBackground(new java.awt.Color(30, 64, 124));
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 219, Short.MAX_VALUE)
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 187, Short.MAX_VALUE)
+        );
+
         javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
         jPanel4.setLayout(jPanel4Layout);
         jPanel4Layout.setHorizontalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel5, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 59, Short.MAX_VALUE)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(21, 21, 21)
                         .addComponent(jLabel2)
-                        .addGap(123, 123, 123)
+                        .addGap(124, 124, 124)
                         .addComponent(jLabel4))
-                    .addGroup(jPanel4Layout.createSequentialGroup()
-                        .addGap(37, 37, 37)
-                        .addComponent(jLabel1)))
-                .addContainerGap(37, Short.MAX_VALUE))
+                    .addComponent(jLabel1))
+                .addGap(43, 43, 43))
         );
         jPanel4Layout.setVerticalGroup(
             jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel4Layout.createSequentialGroup()
-                .addGap(24, 24, 24)
+                .addGap(16, 16, 16)
                 .addComponent(jLabel1)
-                .addGap(40, 40, 40)
+                .addGap(48, 48, 48)
                 .addGroup(jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(jLabel4))
-                .addContainerGap(29, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addGroup(jPanel4Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
@@ -202,5 +259,6 @@ public class FrmSplashScreen extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
     // End of variables declaration//GEN-END:variables
 }

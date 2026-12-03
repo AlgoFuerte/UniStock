@@ -39,7 +39,7 @@ public class FrmLogIn extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
-        jPanel1.setBackground(new java.awt.Color(10, 35, 81));
+        jPanel1.setBackground(new java.awt.Color(25, 60, 125));
         jPanel1.setForeground(new java.awt.Color(255, 255, 255));
 
         jLabel1.setFont(new java.awt.Font("Garamond", 1, 38)); // NOI18N
@@ -90,7 +90,7 @@ public class FrmLogIn extends javax.swing.JFrame {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setForeground(new java.awt.Color(255, 255, 255));
 
-        btnLogIn.setBackground(new java.awt.Color(10, 35, 81));
+        btnLogIn.setBackground(new java.awt.Color(30, 64, 124));
         btnLogIn.setFont(new java.awt.Font("Garamond", 1, 14)); // NOI18N
         btnLogIn.setForeground(new java.awt.Color(255, 255, 255));
         btnLogIn.setText("Iniciar Sesión");

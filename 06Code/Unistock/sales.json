@@ -1,0 +1,91 @@
+[
+  {
+    "id": 1,
+    "date": "2026-11-22T21:30",
+    "sellerUsername": "admin",
+    "sellerRole": "ADMINISTRATOR",
+    "items": [
+      {
+        "productId": 1,
+        "productName": "camisa polo",
+        "category": "UNIFORM",
+        "unitPrice": 12,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "date": "2026-11-22T21:45",
+    "sellerUsername": "admin",
+    "sellerRole": "ADMINISTRATOR",
+    "items": [
+      {
+        "productId": 2,
+        "productName": "Camisa Polo",
+        "category": "UNIFORM",
+        "unitPrice": 12,
+        "quantity": 4
+      },
+      {
+        "productId": 3,
+        "productName": "Caja de Esferos Azules",
+        "category": "STATIONERY",
+        "unitPrice": 5,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "date": "2026-11-22T22:00",
+    "sellerUsername": "admin",
+    "sellerRole": "ADMINISTRATOR",
+    "items": [
+      {
+        "productId": 4,
+        "productName": "Caja de Lápices de Colores x24",
+        "category": "STATIONERY",
+        "unitPrice": 10,
+        "quantity": 2
+      },
+      {
+        "productId": 5,
+        "productName": "Set de Resaltadores Pastel x6",
+        "category": "STATIONERY",
+        "unitPrice": 10,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "date": "2026-12-03T01:03:58.169281900",
+    "sellerUsername": "admin",
+    "sellerRole": "ADMINISTRATOR",
+    "items": [
+      {
+        "productId": 2,
+        "productName": "Camisa Polo",
+        "category": "UNIFORM",
+        "unitPrice": 12,
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "date": "2026-12-03T01:13:04.557645300",
+    "sellerUsername": "admin",
+    "sellerRole": "ADMINISTRATOR",
+    "items": [
+      {
+        "productId": 1,
+        "productName": "camisa polo",
+        "category": "UNIFORM",
+        "unitPrice": 12,
+        "quantity": 6
+      }
+    ]
+  }
+]

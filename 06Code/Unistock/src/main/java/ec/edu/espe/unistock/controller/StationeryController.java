@@ -1,42 +1,31 @@
 package ec.edu.espe.unistock.controller;
 
+import ec.edu.espe.unistock.structure.SimpleList;
+
 /**
  *
  * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
  */
-
-import ec.edu.espe.unistock.structure.FileHandler;
-import ec.edu.espe.unistock.structure.SimpleList;
-
 public class StationeryController {
 
-    private final SimpleList<String> registeredBrands;
-    private final SimpleList<String> registeredTypes;
-
-    private final String brandsFile = "brands.json";
-    private final String typesFile = "types.json";
+    private final CatalogController catalogController;
 
     public StationeryController() {
-        this.registeredBrands = FileHandler.loadList(brandsFile);
-        this.registeredTypes = FileHandler.loadList(typesFile);
+        this.catalogController = new CatalogController();
     }
 
     public void registerBrand(String brand) {
-        if (brand != null && !brand.trim().isEmpty() && !existsBrand(brand)) {
-            registeredBrands.add(brand.trim());
-            FileHandler.saveList(brandsFile, registeredBrands);
-        }
+        catalogController.addByIndex(0, brand);
     }
 
     public boolean existsBrand(String brand) {
         if (brand == null) {
             return false;
         }
-
-        registeredBrands.resetIteration();
-        while (registeredBrands.hasNext()) {
-            String currentBrand = registeredBrands.next();
-            if (currentBrand.equalsIgnoreCase(brand.trim())) {
+        SimpleList<String> list = catalogController.getByIndex(0);
+        list.resetIteration();
+        while (list.hasNext()) {
+            if (list.next().equalsIgnoreCase(brand.trim())) {
                 return true;
             }
         }
@@ -44,21 +33,17 @@ public class StationeryController {
     }
 
     public void registerType(String type) {
-        if (type != null && !type.trim().isEmpty() && !existsType(type)) {
-            registeredTypes.add(type.trim());
-            FileHandler.saveList(typesFile, registeredTypes);
-        }
+        catalogController.addByIndex(1, type);
     }
 
     public boolean existsType(String type) {
         if (type == null) {
             return false;
         }
-
-        registeredTypes.resetIteration();
-        while (registeredTypes.hasNext()) {
-            String currentType = registeredTypes.next();
-            if (currentType.equalsIgnoreCase(type.trim())) {
+        SimpleList<String> list = catalogController.getByIndex(1);
+        list.resetIteration();
+        while (list.hasNext()) {
+            if (list.next().equalsIgnoreCase(type.trim())) {
                 return true;
             }
         }
@@ -66,10 +51,10 @@ public class StationeryController {
     }
 
     public SimpleList<String> getRegisteredBrands() {
-        return registeredBrands;
+        return catalogController.getByIndex(0);
     }
 
     public SimpleList<String> getRegisteredTypes() {
-        return registeredTypes;
+        return catalogController.getByIndex(1);
     }
 }

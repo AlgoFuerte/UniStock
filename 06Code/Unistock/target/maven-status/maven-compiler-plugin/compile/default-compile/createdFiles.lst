@@ -1,6 +1,7 @@
 ec\edu\espe\unistock\model\Product.class
 ec\edu\espe\unistock\structure\FileHandler$3.class
 ec\edu\espe\unistock\model\ProductCategory.class
+ec\edu\espe\unistock\view\FrmSplashScreen$1.class
 ec\edu\espe\unistock\view\FrmLogIn.class
 ec\edu\espe\unistock\view\FrmUsers.class
 ec\edu\espe\unistock\controller\UniformController.class
@@ -9,6 +10,7 @@ ec\edu\espe\unistock\view\ConsoleAdapter.class
 ec\edu\espe\unistock\controller\UserController.class
 ec\edu\espe\unistock\controller\SaleController$SaleDetailJson.class
 ec\edu\espe\unistock\controller\StockAlertController.class
+ec\edu\espe\unistock\controller\CatalogController.class
 ec\edu\espe\unistock\structure\SimpleList.class
 ec\edu\espe\unistock\structure\FileHandler$1.class
 ec\edu\espe\unistock\controller\ProductController$ProductJson.class
@@ -36,6 +38,7 @@ ec\edu\espe\unistock\model\Sale.class
 ec\edu\espe\unistock\view\FrmSplashScreen.class
 ec\edu\espe\unistock\view\FrmSales.class
 ec\edu\espe\unistock\view\CatalogMenuView.class
+ec\edu\espe\unistock\view\FrmCatalog$1.class
 ec\edu\espe\unistock\view\FrmRegisterProducts.class
 ec\edu\espe\unistock\view\FrmUsers$2.class
 ec\edu\espe\unistock\view\ProductMenuView.class

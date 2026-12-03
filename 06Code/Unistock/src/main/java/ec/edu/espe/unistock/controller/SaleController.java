@@ -1,10 +1,8 @@
 package ec.edu.espe.unistock.controller;
 
-/**
- *
- * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs,
- * @ESPE
- */
+import com.mongodb.client.MongoCollection;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
 import ec.edu.espe.unistock.model.Product;
 import ec.edu.espe.unistock.model.Role;
 import ec.edu.espe.unistock.model.Sale;
@@ -13,13 +11,20 @@ import ec.edu.espe.unistock.model.Stationery;
 import ec.edu.espe.unistock.model.Uniform;
 import ec.edu.espe.unistock.model.User;
 import ec.edu.espe.unistock.structure.FileHandler;
+import ec.edu.espe.unistock.structure.MongoConnection;
 import ec.edu.espe.unistock.structure.SimpleList;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import org.bson.Document;
 
+/**
+ *
+ * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs,
+ * @ESPE
+ */
 public class SaleController {
 
     private static final String FILE_PATH = "sales.json";
@@ -69,6 +74,59 @@ public class SaleController {
     public SaleController(ProductController productService) {
         this.productService = productService;
         this.sales = new SimpleList<>();
+        loadSales();
+    }
+
+    private void loadSales() {
+        try {
+            MongoCollection<Document> col = MongoConnection.getCollection("sales");
+            if (col != null && col.countDocuments() > 0) {
+                for (Document doc : col.find()) {
+                    int id = doc.getInteger("id", nextId);
+                    if (id >= nextId) {
+                        nextId = id + 1;
+                    }
+                    Role role = parseRole(doc.getString("sellerRole"));
+                    String username = doc.getString("sellerUsername");
+                    if (username == null || username.isBlank()) {
+                        username = "admin";
+                    }
+                    User seller = new User(username, "****", role);
+                    LocalDateTime parsedDate = parseDate(doc.getString("date"));
+                    Sale sale = new Sale(id, parsedDate, seller);
+
+                    List<Document> itemDocs = doc.getList("items", Document.class);
+                    if (itemDocs != null) {
+                        for (Document itemDoc : itemDocs) {
+                            int productId = itemDoc.getInteger("productId", 0);
+                            int qty = itemDoc.getInteger("quantity", 0);
+                            if (qty <= 0) {
+                                continue;
+                            }
+                            Product product = productService.findById(productId);
+                            if (product == null) {
+                                Object rawPrice = itemDoc.get("unitPrice");
+                                BigDecimal price = rawPrice != null ? new BigDecimal(rawPrice.toString()) : BigDecimal.ZERO;
+                                String name = itemDoc.getString("productName") != null
+                                        ? itemDoc.getString("productName") : "Producto #" + productId;
+                                String category = itemDoc.getString("category");
+                                if ("STATIONERY".equalsIgnoreCase(category)) {
+                                    product = new Stationery(productId, name, price, 0, "Histórico", "Papelería");
+                                } else {
+                                    product = new Uniform(productId, name, price, 0, "-", "Histórico");
+                                }
+                            }
+                            sale.addItem(new SaleDetail(product, qty));
+                        }
+                    }
+                    this.sales.add(sale);
+                }
+                saveSales();
+                return;
+            }
+        } catch (Exception e) {
+            System.err.println("Aviso MongoDB ventas: " + e.getMessage());
+        }
         loadSalesFromJson();
     }
 
@@ -191,6 +249,50 @@ public class SaleController {
         productService.saveProducts();
         sales.add(sale);
         saveSales();
+        syncSaleToMongo(sale);
+    }
+
+    private void syncSaleToMongo(Sale sale) {
+        try {
+            List<Document> itemDocs = new ArrayList<>();
+            SimpleList<SaleDetail> saleItems = sale.getItems();
+            saleItems.resetIteration();
+            while (saleItems.hasNext()) {
+                SaleDetail detail = saleItems.next();
+                Product p = detail.getProduct();
+                itemDocs.add(new Document("productId", p.getId())
+                        .append("productName", p.getName())
+                        .append("category", p.getCategory().name())
+                        .append("unitPrice", p.getPrice().doubleValue())
+                        .append("quantity", detail.getQuantity())
+                        .append("subtotal", detail.subtotal().doubleValue()));
+
+                MongoCollection<Document> pCol = MongoConnection.getCollection("products");
+                if (pCol != null) {
+                    pCol.updateOne(Filters.eq("id", p.getId()), Updates.set("stock", p.getStock()));
+                }
+                MongoCollection<Document> subCol = MongoConnection.getCollection(
+                        p instanceof Uniform ? "uniforms" : "stationery");
+                if (subCol != null) {
+                    subCol.updateOne(Filters.eq("id", p.getId()), Updates.set("stock", p.getStock()));
+                }
+            }
+
+            MongoCollection<Document> salesCol = MongoConnection.getCollection("sales");
+            if (salesCol != null) {
+                Document saleDoc = new Document("id", sale.getId())
+                        .append("date", sale.getDate().toString())
+                        .append("sellerUsername", sale.getSeller() != null ? sale.getSeller().getUsername() : "admin")
+                        .append("sellerRole", sale.getSeller() != null ? sale.getSeller().getRole().name() : Role.ADMINISTRATOR.name())
+                        .append("subtotal", sale.subtotal().doubleValue())
+                        .append("tax", sale.tax().doubleValue())
+                        .append("total", sale.total().doubleValue())
+                        .append("items", itemDocs);
+                salesCol.insertOne(saleDoc);
+            }
+        } catch (Exception e) {
+            System.err.println("Aviso al guardar venta en MongoDB: " + e.getMessage());
+        }
     }
 
     private void saveSales() {
