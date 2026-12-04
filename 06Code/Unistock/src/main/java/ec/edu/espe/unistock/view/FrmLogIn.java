@@ -106,10 +106,6 @@ public class FrmLogIn extends JFrame {
         box.add(sub);
         box.add(javax.swing.Box.createVerticalStrut(26));
 
-<<<<<<< HEAD
-        jPanel1.setBackground(new java.awt.Color(25, 60, 125));
-        jPanel1.setForeground(new java.awt.Color(255, 255, 255));
-=======
         box.add(fieldLabel("Usuario"));
         style(txtUserName);
         box.add(txtUserName);
@@ -118,7 +114,6 @@ public class FrmLogIn extends JFrame {
         style(pwdPassword);
         pwdPassword.setEchoChar('•');
         box.add(pwdPassword);
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
 
         JLabel show = Ui.link("Mostrar contraseña", Ui.BLUE, () -> { });
         for (java.awt.event.MouseListener ml : show.getMouseListeners()) {
@@ -163,20 +158,14 @@ public class FrmLogIn extends JFrame {
                         repaint();
                     }
 
-<<<<<<< HEAD
-        btnLogIn.setBackground(new java.awt.Color(30, 64, 124));
-        btnLogIn.setFont(new java.awt.Font("Garamond", 1, 14)); // NOI18N
-        btnLogIn.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogIn.setText("Iniciar Sesión");
-        btnLogIn.addActionListener(this::btnLogInActionPerformed);
-=======
+
                     @Override
                     public void mouseClicked(MouseEvent e) {
                         doLogin();
                     }
                 });
             }
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
+
 
             @Override
             protected void paintComponent(Graphics g) {

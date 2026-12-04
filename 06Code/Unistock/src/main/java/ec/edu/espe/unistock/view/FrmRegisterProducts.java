@@ -473,9 +473,7 @@ public class FrmRegisterProducts extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnReturnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReturnActionPerformed
-        FrmProducts frmProducts = new FrmProducts();
-        this.setVisible(false);
-        frmProducts.setVisible(true);
+
     }//GEN-LAST:event_btnReturnActionPerformed
 
     private void btnUniformCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUniformCancelActionPerformed

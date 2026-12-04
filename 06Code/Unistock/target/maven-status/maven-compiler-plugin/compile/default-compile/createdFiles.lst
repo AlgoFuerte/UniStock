@@ -1,10 +1,5 @@
 ec\edu\espe\unistock\model\Product.class
 ec\edu\espe\unistock\structure\FileHandler$3.class
-<<<<<<< HEAD
-ec\edu\espe\unistock\model\ProductCategory.class
-ec\edu\espe\unistock\view\FrmSplashScreen$1.class
-=======
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
 ec\edu\espe\unistock\view\FrmLogIn.class
 ec\edu\espe\unistock\view\FrmUsers.class
 ec\edu\espe\unistock\view\ConsoleAdapter.class
@@ -12,23 +7,12 @@ ec\edu\espe\unistock\controller\UserController.class
 ec\edu\espe\unistock\view\Ui$1$1.class
 ec\edu\espe\unistock\controller\SaleController$SaleDetailJson.class
 ec\edu\espe\unistock\controller\StockAlertController.class
-<<<<<<< HEAD
-ec\edu\espe\unistock\controller\CatalogController.class
-ec\edu\espe\unistock\structure\SimpleList.class
-ec\edu\espe\unistock\structure\FileHandler$1.class
-ec\edu\espe\unistock\controller\ProductController$ProductJson.class
-ec\edu\espe\unistock\view\FrmProducts.class
-ec\edu\espe\unistock\view\FrmUniStockApp.class
-ec\edu\espe\unistock\structure\FileHandler$4.class
-ec\edu\espe\unistock\structure\SimpleList$Node.class
-=======
 ec\edu\espe\unistock\view\PnlSales$1.class
 ec\edu\espe\unistock\view\Ui$Avatar.class
 ec\edu\espe\unistock\structure\PdfReport.class
 ec\edu\espe\unistock\view\Ui$NavItem.class
 ec\edu\espe\unistock\view\PnlNewSale$2.class
 ec\edu\espe\unistock\view\Ui.class
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
 ec\edu\espe\unistock\controller\ProductController$UniformJson.class
 ec\edu\espe\unistock\view\PnlProducts$1.class
 ec\edu\espe\unistock\model\Role.class
@@ -50,10 +34,6 @@ ec\edu\espe\unistock\model\Sale.class
 ec\edu\espe\unistock\view\FrmSplashScreen.class
 ec\edu\espe\unistock\view\CatalogMenuView.class
 ec\edu\espe\unistock\view\FrmCatalog$1.class
-<<<<<<< HEAD
-ec\edu\espe\unistock\view\FrmRegisterProducts.class
-=======
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
 ec\edu\espe\unistock\view\FrmUsers$2.class
 ec\edu\espe\unistock\view\ProductMenuView.class
 ec\edu\espe\unistock\view\Ui$1.class
@@ -98,6 +78,7 @@ ec\edu\espe\unistock\structure\MongoConnection.class
 ec\edu\espe\unistock\controller\ProductController.class
 ec\edu\espe\unistock\view\Pnl.class
 ec\edu\espe\unistock\view\PnlSales.class
+ec\edu\espe\unistock\view\FrmRegisterProducts.class
 ec\edu\espe\unistock\controller\SaleController.class
 ec\edu\espe\unistock\view\FrmLogIn$5.class
 ec\edu\espe\unistock\structure\FileHandler.class

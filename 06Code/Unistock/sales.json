@@ -44,28 +44,16 @@
     "items": [
       {
         "productId": 4,
-<<<<<<< HEAD
-        "productName": "Caja de Lápices de Colores x24",
-        "category": "STATIONERY",
-        "unitPrice": 10,
-=======
         "productName": "Cuaderno Universitario 100 hojas",
         "category": "STATIONERY",
         "unitPrice": 2.5,
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
         "quantity": 2
       },
       {
         "productId": 5,
-<<<<<<< HEAD
-        "productName": "Set de Resaltadores Pastel x6",
-        "category": "STATIONERY",
-        "unitPrice": 10,
-=======
         "productName": "Diccionario de Significados",
         "category": "STATIONERY",
         "unitPrice": 5.2,
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
         "quantity": 2
       }
     ]
@@ -189,8 +177,6 @@
         "quantity": 5
       }
     ]
-<<<<<<< HEAD
-=======
   },
   {
     "id": 12,
@@ -221,6 +207,5 @@
         "quantity": 3
       }
     ]
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
   }
 ]

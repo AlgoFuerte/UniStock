@@ -1,75 +1,43 @@
-<<<<<<< HEAD
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\CatalogController.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\ProductController.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\SaleController.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\Session.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\StationeryController.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\StockAlertController.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\UniformController.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\UserController.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Product.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\ProductCategory.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Role.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Sale.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\SaleDetail.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Stationery.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Uniform.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\User.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\structure\FileHandler.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\structure\MongoConnection.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\structure\SimpleList.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\CatalogMenuView.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\ConsoleAdapter.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmCatalog.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmLogIn.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmNewSale.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmProducts.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmRegisterProducts.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmSales.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmSplashScreen.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmUniStockApp.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmUsers.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\ProductMenuView.java
-C:\Users\Usuario\Documents\POO_GITHUB\Unistoc_ProyectU1\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\UniStock.java
-=======
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\controller\CatalogController.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\controller\ProductController.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\controller\SaleController.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\controller\Session.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\controller\StationeryController.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\controller\StockAlertController.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\controller\UniformController.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\controller\UserController.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\model\Product.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\model\ProductCategory.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\model\Role.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\model\Sale.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\model\SaleDetail.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\model\Stationery.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\model\Uniform.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\model\User.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\structure\FileHandler.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\structure\MongoConnection.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\structure\PasswordHasher.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\structure\PdfReport.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\structure\SimpleList.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\AppContext.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\CatalogMenuView.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\ConsoleAdapter.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmCatalog.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmLogIn.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmSplashScreen.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmUniStockApp.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmUsers.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\Pnl.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlDashboard.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlLowStock.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlNewSale.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlProducts.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlRegister.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlSales.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\ProductMenuView.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\Ui.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\UiBoot.java
-D:\Desktop\Dennis\segundo parcial poo\Unistock\src\main\java\ec\edu\espe\unistock\view\UniStock.java
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\CatalogController.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\ProductController.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\SaleController.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\Session.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\StationeryController.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\StockAlertController.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\UniformController.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\controller\UserController.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Product.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\ProductCategory.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Role.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Sale.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\SaleDetail.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Stationery.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\Uniform.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\model\User.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\structure\FileHandler.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\structure\MongoConnection.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\structure\PasswordHasher.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\structure\PdfReport.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\structure\SimpleList.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\AppContext.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\CatalogMenuView.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\ConsoleAdapter.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmCatalog.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmLogIn.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmNewSale.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmRegisterProducts.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmSales.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmSplashScreen.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmUniStockApp.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\FrmUsers.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\Pnl.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlDashboard.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlLowStock.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlNewSale.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlProducts.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlRegister.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\PnlSales.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\ProductMenuView.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\Ui.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\UiBoot.java
+C:\Users\Marianita\Desktop\Uni\UniStock\06Code\Unistock\src\main\java\ec\edu\espe\unistock\view\UniStock.java

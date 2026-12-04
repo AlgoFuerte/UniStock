@@ -1,12 +1,8 @@
 [
   "Libros",
-<<<<<<< HEAD
-  "Cuadernos"
-=======
   "Cuadernos",
   "Esferos",
   "Colores",
   "Lapices",
   "Papelería"
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
 ]

@@ -4,11 +4,6 @@
     "category": "STATIONERY",
     "name": "La Odisea",
     "price": 15.59,
-<<<<<<< HEAD
-    "stock": 13,
-    "brand": "Bic",
-    "type": "Libros"
-=======
     "stock": 5,
     "brand": "Bic",
     "type": "Libros"
@@ -129,6 +124,5 @@
     "stock": 12,
     "size": "S",
     "school": "Conocoto"
->>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
   }
 ]
