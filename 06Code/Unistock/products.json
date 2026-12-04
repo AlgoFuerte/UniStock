@@ -4,8 +4,131 @@
     "category": "STATIONERY",
     "name": "La Odisea",
     "price": 15.59,
+<<<<<<< HEAD
     "stock": 13,
     "brand": "Bic",
     "type": "Libros"
+=======
+    "stock": 5,
+    "brand": "Bic",
+    "type": "Libros"
+  },
+  {
+    "id": 4,
+    "category": "STATIONERY",
+    "name": "Cuaderno Universitario 100 hojas",
+    "price": 2.5,
+    "stock": 30,
+    "brand": "Norma",
+    "type": "Cuadernos"
+  },
+  {
+    "id": 5,
+    "category": "STATIONERY",
+    "name": "Diccionario de Significados",
+    "price": 5.2,
+    "stock": 15,
+    "brand": "Océano",
+    "type": "Libros"
+  },
+  {
+    "id": 6,
+    "category": "STATIONERY",
+    "name": "Diccionario de Sinonimos",
+    "price": 4.85,
+    "stock": 23,
+    "brand": "Océano",
+    "type": "Libros"
+  },
+  {
+    "id": 7,
+    "category": "STATIONERY",
+    "name": "Esfero Azul",
+    "price": 0.5,
+    "stock": 23,
+    "brand": "Bic",
+    "type": "Papelería"
+  },
+  {
+    "id": 8,
+    "category": "STATIONERY",
+    "name": "Esfero Rojo",
+    "price": 0.5,
+    "stock": 12,
+    "brand": "Bic",
+    "type": "Papelería"
+  },
+  {
+    "id": 9,
+    "category": "STATIONERY",
+    "name": "Esfero Negro",
+    "price": 0.5,
+    "stock": 25,
+    "brand": "Bic",
+    "type": "Papelería"
+  },
+  {
+    "id": 10,
+    "category": "UNIFORM",
+    "name": "Camisa Blanca",
+    "price": 12.5,
+    "stock": 23,
+    "size": "M",
+    "school": "Conocoto"
+  },
+  {
+    "id": 11,
+    "category": "UNIFORM",
+    "name": "Pantalo Gris",
+    "price": 14.5,
+    "stock": 23,
+    "size": "L",
+    "school": "Conocoto"
+  },
+  {
+    "id": 12,
+    "category": "UNIFORM",
+    "name": "Falda Gris",
+    "price": 13.5,
+    "stock": 12,
+    "size": "L",
+    "school": "Conocoto"
+  },
+  {
+    "id": 13,
+    "category": "UNIFORM",
+    "name": "Calentador Ed. Física",
+    "price": 23.5,
+    "stock": 13,
+    "size": "M",
+    "school": "La Salle"
+  },
+  {
+    "id": 14,
+    "category": "UNIFORM",
+    "name": "Saco Azul Eléctrico",
+    "price": 15.5,
+    "stock": 12,
+    "size": "S",
+    "school": "Conocoto"
+  },
+  {
+    "id": 15,
+    "category": "UNIFORM",
+    "name": "Zapatos Negros Escolares",
+    "price": 25.0,
+    "stock": 13,
+    "size": "S",
+    "school": "Conocoto"
+  },
+  {
+    "id": 16,
+    "category": "UNIFORM",
+    "name": "Medias Azules",
+    "price": 3.45,
+    "stock": 12,
+    "size": "S",
+    "school": "Conocoto"
+>>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
   }
 ]

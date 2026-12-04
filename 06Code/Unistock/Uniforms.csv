@@ -1,2 +1,13 @@
 Colegio,Talla,Nombre,Precio
+<<<<<<< HEAD
 "TOTAL","","",0.00
+=======
+"Conocoto","M","Camisa Blanca",12.50
+"Conocoto","L","Pantalo Gris",14.50
+"Conocoto","L","Falda Gris",13.50
+"La Salle","M","Calentador Ed. Física",23.50
+"Conocoto","S","Saco Azul Eléctrico",15.50
+"Conocoto","S","Zapatos Negros Escolares",25.00
+"Conocoto","S","Medias Azules",3.45
+"TOTAL","","",107.95
+>>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)

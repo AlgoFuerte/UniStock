@@ -1,21 +1,40 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package ec.edu.espe.unistock.view;
 
-/**
- *
- * @author Francisco Demera, Bytes & Fabric Devs, @ESPE
- */
-public class FrmUniStockApp extends javax.swing.JFrame {
-    
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmUniStockApp.class.getName());
+import ec.edu.espe.unistock.controller.Session;
+import ec.edu.espe.unistock.model.Role;
+import ec.edu.espe.unistock.model.User;
+import java.awt.BorderLayout;
+import java.awt.CardLayout;
+import java.awt.Color;
+import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JComponent;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
-    /**
-     * Creates new form FrmUniStockApp
-     */
+/**
+ * Ventana principal: menú lateral (sin botones, según el rol) y contenido embebido.
+ * Administrador: todo. Vendedor: resumen, productos, nueva venta, sus ventas y stock bajo. Cliente: resumen y catálogo.
+ */
+public class FrmUniStockApp extends JFrame {
+
+    private final AppContext ctx;
+    private final CardLayout cards = new CardLayout();
+    private final JPanel content = new JPanel(cards);
+    private final Map<String, Ui.NavItem> nav = new LinkedHashMap<>();
+    private Ui.NavItem productGroup;
+    private JPanel productSub;
+    private final Map<String, javax.swing.JComponent> panels = new LinkedHashMap<>();
+
     public FrmUniStockApp() {
+<<<<<<< HEAD
         initComponents();
     }
 
@@ -368,35 +387,220 @@ public class FrmUniStockApp extends javax.swing.JFrame {
             }
         } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
             logger.log(java.util.logging.Level.SEVERE, null, ex);
+=======
+        User user = Session.getCurrentUser();
+        if (user == null) {
+            // sin sesión no se muestra nada: se vuelve al login
+            this.ctx = null;
+            java.awt.EventQueue.invokeLater(() -> {
+                dispose();
+                new FrmLogIn().setVisible(true);
+            });
+            return;
+>>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)
         }
-        //</editor-fold>
+        this.ctx = new AppContext(user);
+        setTitle("UniStock - " + user.getUsername() + " (" + user.getRole().getLabel() + ")");
+        setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setMinimumSize(new Dimension(1000, 620));
+        setSize(1180, 720);
+        setLocationRelativeTo(null);
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmUniStockApp().setVisible(true));
+        JPanel root = new JPanel(new BorderLayout());
+        root.add(sidebar(), BorderLayout.WEST);
+        content.setBackground(Ui.BG);
+        root.add(content, BorderLayout.CENTER);
+        setContentPane(root);
+        show("home");
     }
 
-    // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnLowStock;
-    private javax.swing.JButton btnNewSale;
-    private javax.swing.JButton btnProducts;
-    private javax.swing.JButton btnSales;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JMenu jMenu1;
-    private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanel2;
-    private javax.swing.JPanel jPanel3;
-    private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
-    private javax.swing.JPanel jPanel7;
-    private javax.swing.JPanel jPanel8;
-    // End of variables declaration//GEN-END:variables
+    private JPanel sidebar() {
+        Role role = ctx.role();
+        Ui.Gradient side = new Ui.Gradient(Ui.NAVY_DARK, Ui.NAVY);
+        side.setPreferredSize(new Dimension(240, 100));
+        side.setLayout(new BorderLayout());
+        side.setBorder(BorderFactory.createEmptyBorder(26, 16, 18, 16));
+
+        JPanel top = new JPanel();
+        top.setOpaque(false);
+        top.setLayout(new BoxLayout(top, BoxLayout.Y_AXIS));
+        JLabel brand = Ui.label("UniStock", new Font("Georgia", Font.BOLD, 30), Color.WHITE);
+        JLabel tag = Ui.label("Uniformes y Papelería", new Font("Georgia", Font.ITALIC, 12), Ui.GOLD);
+        brand.setAlignmentX(Component.LEFT_ALIGNMENT);
+        tag.setAlignmentX(Component.LEFT_ALIGNMENT);
+        brand.setBorder(BorderFactory.createEmptyBorder(0, 6, 0, 0));
+        tag.setBorder(BorderFactory.createEmptyBorder(0, 8, 0, 0));
+        top.add(brand);
+        top.add(tag);
+        top.add(Box.createVerticalStrut(28));
+
+        addPanel(top, "home", "Resumen", new PnlDashboard(ctx));
+        if (role == Role.CUSTOMER) {
+            addPanel(top, "products", "Catálogo", new PnlProducts(ctx));
+        } else {
+            // "Productos" es un grupo desplegable: Ver productos / Registrar producto
+            JPanel sub = new JPanel();
+            sub.setOpaque(false);
+            sub.setLayout(new BoxLayout(sub, BoxLayout.Y_AXIS));
+            sub.setAlignmentX(Component.LEFT_ALIGNMENT);
+            sub.setVisible(false);
+            productGroup = new Ui.NavItem("Productos", () -> toggleProducts());
+            productGroup.setExpandable(false);
+            productGroup.setAlignmentX(Component.LEFT_ALIGNMENT);
+            productSub = sub;
+            top.add(productGroup);
+            top.add(sub);
+            top.add(Box.createVerticalStrut(4));
+            addPanel(sub, "products", "Ver productos", new PnlProducts(ctx), 36);
+            if (role.canManageProducts()) {
+                addEmbedded(sub, "register", "Registrar producto", 36);
+            }
+        }
+        if (role.canRegisterSales()) {
+            addEmbedded(top, "newsale", "Nueva Venta", 18);
+            addPanel(top, "sales", role == Role.ADMINISTRATOR ? "Ventas" : "Mis Ventas", new PnlSales(ctx));
+            addPanel(top, "low", "Stock Bajo", new PnlLowStock(ctx));
+        }
+        if (role == Role.ADMINISTRATOR) {
+            addEmbedded(top, "catalogs", "Catálogos", 18);
+            addEmbedded(top, "users", "Usuarios", 18);
+        }
+        side.add(top, BorderLayout.NORTH);
+
+        JPanel bottom = new JPanel();
+        bottom.setOpaque(false);
+        bottom.setLayout(new BoxLayout(bottom, BoxLayout.Y_AXIS));
+        JPanel who = new JPanel(new BorderLayout(10, 0));
+        who.setOpaque(false);
+        who.setBorder(BorderFactory.createEmptyBorder(0, 6, 8, 0));
+        who.add(new Ui.Avatar(ctx.user.getUsername()), BorderLayout.WEST);
+        JPanel names = new JPanel(new java.awt.GridLayout(2, 1));
+        names.setOpaque(false);
+        names.add(Ui.label(ctx.user.getUsername(), Ui.BOLD, Color.WHITE));
+        names.add(Ui.label(role.getLabel(), Ui.SMALL, new Color(160, 184, 220)));
+        who.add(names, BorderLayout.CENTER);
+        who.setAlignmentX(Component.LEFT_ALIGNMENT);
+        bottom.add(who);
+        Ui.NavItem out = new Ui.NavItem("Cerrar sesión", this::logout);
+        out.setAlignmentX(Component.LEFT_ALIGNMENT);
+        bottom.add(out);
+        side.add(bottom, BorderLayout.SOUTH);
+        return side;
+    }
+
+    private void addPanel(JPanel menu, String key, String label, Pnl panel) {
+        addPanel(menu, key, label, panel, 18);
+    }
+
+    private void addPanel(JPanel menu, String key, String label, Pnl panel, int indent) {
+        Ui.NavItem item = new Ui.NavItem(label, () -> show(key));
+        item.setIndent(indent);
+        item.setAlignmentX(Component.LEFT_ALIGNMENT);
+        menu.add(item);
+        menu.add(Box.createVerticalStrut(4));
+        nav.put(key, item);
+        panels.put(key, panel);
+        content.add(panel, key);
+    }
+
+    /** Pantallas que se construyen cada vez que se abren (datos frescos) y viven dentro de esta ventana. */
+    private void addEmbedded(JPanel menu, String key, String label, int indent) {
+        Ui.NavItem item = new Ui.NavItem(label, () -> show(key));
+        item.setIndent(indent);
+        item.setAlignmentX(Component.LEFT_ALIGNMENT);
+        menu.add(item);
+        menu.add(Box.createVerticalStrut(4));
+        nav.put(key, item);
+    }
+
+    private void toggleProducts() {
+        if (productSub.isVisible()) {
+            setProductsOpen(false);
+        } else {
+            show("products");
+        }
+    }
+
+    private void setProductsOpen(boolean open) {
+        if (productSub != null) {
+            productSub.setVisible(open);
+            productGroup.setExpandable(open);
+            productSub.getParent().revalidate();
+        }
+    }
+
+    private JComponent buildEmbedded(String key) {
+        switch (key) {
+            case "newsale":
+                return new PnlNewSale(ctx);
+            case "register":
+                return new PnlRegister(ctx);
+            default:
+                break;
+        }
+        JFrame frame;
+        if (key.equals("catalogs")) {
+            FrmCatalog f = new FrmCatalog();
+            f.embed(() -> show("home"));
+            frame = f;
+        } else {
+            FrmUsers f = new FrmUsers();
+            f.embed(() -> show("home"));
+            frame = f;
+        }
+        frame.getContentPane().setBackground(Ui.BG);
+        javax.swing.JScrollPane sp = new javax.swing.JScrollPane(frame.getContentPane());
+        sp.setBorder(null);
+        sp.getViewport().setBackground(Ui.BG);
+        sp.getVerticalScrollBar().setUnitIncrement(16);
+        return sp;
+    }
+
+    private void show(String key) {
+        boolean embedded = key.equals("newsale") || key.equals("catalogs") || key.equals("users") || key.equals("register");
+        if (embedded && !allowed(key)) {
+            return;
+        }
+        ctx.reload();
+        if (embedded) {
+            JComponent old = panels.remove(key);
+            if (old != null) {
+                content.remove(old);
+            }
+            JComponent p = buildEmbedded(key);
+            panels.put(key, p);
+            content.add(p, key);
+        } else if (panels.get(key) instanceof Pnl p) {
+            p.refresh();
+        }
+        cards.show(content, key);
+        nav.forEach((k, v) -> v.setSelected(k.equals(key)));
+        if (productSub != null) {
+            setProductsOpen(key.equals("products") || key.equals("register") || productSub.isVisible() && !isTopLevelOther(key));
+        }
+    }
+
+    /** Al ir a otra sección principal, el grupo Productos se pliega. */
+    private boolean isTopLevelOther(String key) {
+        return !(key.equals("products") || key.equals("register"));
+    }
+
+    private boolean allowed(String key) {
+        return switch (key) {
+            case "newsale" -> ctx.role().canRegisterSales();
+            case "register" -> ctx.role().canManageProducts();
+            default -> ctx.role() == Role.ADMINISTRATOR;
+        };
+    }
+
+    private void logout() {
+        Session.logout();
+        dispose();
+        new FrmLogIn().setVisible(true);
+    }
+
+    public static void main(String[] args) {
+        UiBoot.installLookAndFeel();
+        java.awt.EventQueue.invokeLater(() -> new FrmLogIn().setVisible(true));
+    }
 }

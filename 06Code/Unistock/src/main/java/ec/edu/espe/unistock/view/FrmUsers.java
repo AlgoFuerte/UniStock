@@ -51,6 +51,14 @@ public class FrmUsers extends JFrame {
         }
     };
     private final JTable tblUsers = new JTable(tableModel);
+    private JButton btnClose;
+    private Runnable onBack;
+
+    /** Permite mostrar esta pantalla dentro del menú principal en lugar de una ventana aparte. */
+    public void embed(Runnable onBack) {
+        this.onBack = onBack;
+        btnClose.setVisible(false);
+    }
 
     public FrmUsers() {
         initUI();
@@ -108,8 +116,14 @@ public class FrmUsers extends JFrame {
 
         JButton btnDelete = styledButton("Eliminar seleccionado");
         btnDelete.addActionListener(e -> deleteSelected());
-        JButton btnClose = styledButton("Cerrar");
-        btnClose.addActionListener(e -> dispose());
+        btnClose = styledButton("Cerrar");
+        btnClose.addActionListener(e -> {
+            if (onBack != null) {
+                onBack.run();
+            } else {
+                dispose();
+            }
+        });
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         bottom.add(btnDelete);
         bottom.add(btnClose);

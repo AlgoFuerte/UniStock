@@ -5,6 +5,8 @@ package ec.edu.espe.unistock.model;
 - @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
  */
 
+import ec.edu.espe.unistock.structure.PasswordHasher;
+
 public class User {
 
     private final String username;
@@ -20,8 +22,13 @@ public class User {
         this.role = role;
     }
 
+    /** La contraseña guardada es un hash PBKDF2; nunca se compara en texto plano (salvo datos antiguos). */
     public boolean matchesCredentials(String username, String password) {
-        return this.username.equals(username) && this.password.equals(password);
+        return this.username.equals(username) && PasswordHasher.verify(password, this.password);
+    }
+
+    public boolean hasHashedPassword() {
+        return PasswordHasher.isHashed(password);
     }
 
     public String getUsername() {

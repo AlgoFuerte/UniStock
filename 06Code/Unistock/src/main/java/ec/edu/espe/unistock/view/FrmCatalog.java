@@ -420,7 +420,19 @@ public class FrmCatalog extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private Runnable onBack;
+
+    /** Permite mostrar esta pantalla dentro del menú principal en lugar de una ventana aparte. */
+    public void embed(Runnable onBack) {
+        this.onBack = onBack;
+        btnMainMenu.setVisible(false);
+    }
+
     private void btnMainMenuActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMainMenuActionPerformed
+        if (onBack != null) {
+            onBack.run();
+            return;
+        }
         FrmUniStockApp frmUniStock = new FrmUniStockApp();
         this.setVisible(false);
         frmUniStock.setVisible(true);

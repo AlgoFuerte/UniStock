@@ -7,7 +7,7 @@ package ec.edu.espe.unistock.model;
  */
 public enum Role {
     ADMINISTRATOR("Administrador", true, true, true),
-    SALESPERSON("Vendedor", false, true, false),
+    SALESPERSON("Vendedor", true, true, false),
     CUSTOMER("Cliente", false, false, false);
 
     private final String label;

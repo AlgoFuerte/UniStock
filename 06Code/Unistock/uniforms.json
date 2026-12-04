@@ -1,1 +1,48 @@
+<<<<<<< HEAD
 []
+=======
+[
+  {
+    "school": "Conocoto",
+    "size": "M",
+    "name": "Camisa Blanca",
+    "price": 12.5
+  },
+  {
+    "school": "Conocoto",
+    "size": "L",
+    "name": "Pantalo Gris",
+    "price": 14.5
+  },
+  {
+    "school": "Conocoto",
+    "size": "L",
+    "name": "Falda Gris",
+    "price": 13.5
+  },
+  {
+    "school": "La Salle",
+    "size": "M",
+    "name": "Calentador Ed. Física",
+    "price": 23.5
+  },
+  {
+    "school": "Conocoto",
+    "size": "S",
+    "name": "Saco Azul Eléctrico",
+    "price": 15.5
+  },
+  {
+    "school": "Conocoto",
+    "size": "S",
+    "name": "Zapatos Negros Escolares",
+    "price": 25.0
+  },
+  {
+    "school": "Conocoto",
+    "size": "S",
+    "name": "Medias Azules",
+    "price": 3.45
+  }
+]
+>>>>>>> d6a789d (Actualización de controladores, vistas y archivos JSON)

@@ -7,10 +7,12 @@ package ec.edu.espe.unistock.controller;
 
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
 import ec.edu.espe.unistock.model.Role;
 import ec.edu.espe.unistock.model.User;
 import ec.edu.espe.unistock.structure.FileHandler;
 import ec.edu.espe.unistock.structure.MongoConnection;
+import ec.edu.espe.unistock.structure.PasswordHasher;
 import ec.edu.espe.unistock.structure.SimpleList;
 import org.bson.Document;
 
@@ -30,9 +32,42 @@ public class UserController {
             loadFromJson();
         }
         if (users.isEmpty()) {
-            User admin = new User("admin", "admin123", Role.ADMINISTRATOR);
+            User admin = new User("admin", PasswordHasher.hash("admin123"), Role.ADMINISTRATOR);
             users.add(admin);
             persistNew(admin);
+        }
+        migratePlainPasswords();
+    }
+
+    /** Convierte a hash las contraseñas que estaban guardadas en texto plano (datos antiguos). */
+    private void migratePlainPasswords() {
+        SimpleList<User> migrated = new SimpleList<>();
+        boolean changed = false;
+        users.resetIteration();
+        while (users.hasNext()) {
+            User u = users.next();
+            if (u.hasHashedPassword()) {
+                migrated.add(u);
+            } else {
+                User hashed = new User(u.getUsername(), PasswordHasher.hash(u.getPassword()), u.getRole());
+                migrated.add(hashed);
+                changed = true;
+                if (collection != null) {
+                    collection.updateOne(Filters.eq("username", u.getUsername()),
+                            Updates.set("password", hashed.getPassword()));
+                }
+            }
+        }
+        if (!changed) {
+            return;
+        }
+        users.clear();
+        migrated.resetIteration();
+        while (migrated.hasNext()) {
+            users.add(migrated.next());
+        }
+        if (collection == null) {
+            saveJson();
         }
     }
 
@@ -44,7 +79,10 @@ public class UserController {
         if (findByUsername(username) != null) {
             throw new IllegalArgumentException("El usuario ya existe.");
         }
-        User user = new User(username, password, role);
+        if (password == null || password.length() < 6) {
+            throw new IllegalArgumentException("La contraseña debe tener al menos 6 caracteres.");
+        }
+        User user = new User(username, PasswordHasher.hash(password), role);
         users.add(user);
         try {
             persistNew(user);
