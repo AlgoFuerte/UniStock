@@ -16,12 +16,12 @@ import ec.edu.espe.unistock.model.User;
 import ec.edu.espe.unistock.structure.SimpleList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Leslye Cuichan, Byte & Fabric Devs, @eESPE
  */
-
-    public class FrmNewSale extends javax.swing.JFrame {
+public class FrmNewSale extends javax.swing.JFrame {
 
     private final ProductController productController;
     private final SaleController saleController;
@@ -30,7 +30,7 @@ import javax.swing.table.DefaultTableModel;
 
     public FrmNewSale() {
         this(new ProductController(new UniformController(), new StationeryController()),
-             new User("admin", "1234", Role.ADMINISTRATOR));
+                new User("admin", "1234", Role.ADMINISTRATOR));
     }
 
     public FrmNewSale(ProductController productController, User seller) {
@@ -48,6 +48,7 @@ import javax.swing.table.DefaultTableModel;
         jLabel1.setText("Venta#" + currentSale.getId());
         refreshCartTable();
     }
+
     private void loadProductsTable(SimpleList<Product> list) {
         DefaultTableModel model = (DefaultTableModel) tblAvailableProducts.getModel();
         model.setRowCount(0);
@@ -387,7 +388,7 @@ import javax.swing.table.DefaultTableModel;
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAddToCartActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddToCartActionPerformed
-     int selectedRow = tblAvailableProducts.getSelectedRow();
+        int selectedRow = tblAvailableProducts.getSelectedRow();
         if (selectedRow == -1) {
             JOptionPane.showMessageDialog(this, "Seleccione un producto de la tabla izquierda.", "Aviso", JOptionPane.WARNING_MESSAGE);
             return;
@@ -423,7 +424,7 @@ import javax.swing.table.DefaultTableModel;
     }//GEN-LAST:event_btnAddToCartActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
-       if (currentSale.isEmpty()) {
+        if (currentSale.isEmpty()) {
             JOptionPane.showMessageDialog(this, "El carrito está vacío.", "Venta vacía", JOptionPane.WARNING_MESSAGE);
             return;
         }
@@ -444,11 +445,11 @@ import javax.swing.table.DefaultTableModel;
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton4ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton4ActionPerformed
-       startNewSale();// TODO add your handling code here:
+        startNewSale();// TODO add your handling code here:
     }//GEN-LAST:event_jButton4ActionPerformed
 
     private void txtSaleSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSaleSearchActionPerformed
-      String query = txtSaleSearch.getText().trim();
+        String query = txtSaleSearch.getText().trim();
         if (query.isEmpty()) {
             loadProductsTable(productController.getProducts());
         } else {

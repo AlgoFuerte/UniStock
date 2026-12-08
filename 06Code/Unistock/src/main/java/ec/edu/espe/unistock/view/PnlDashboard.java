@@ -17,7 +17,9 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
-/** Resumen con indicadores y listas, adaptado al rol. */
+/**
+ * Resumen con indicadores y listas, adaptado al rol.
+ */
 class PnlDashboard extends Pnl {
 
     private final JPanel body = new JPanel(new BorderLayout(0, 16));

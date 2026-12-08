@@ -14,7 +14,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-/** Registro de productos (uniformes y papelería) con formulario propio dentro de la ventana principal. */
+/**
+ * Registro de productos (uniformes y papelería) con formulario propio dentro de
+ * la ventana principal.
+ */
 class PnlRegister extends Pnl {
 
     private final JComboBox<String> type = new JComboBox<>(new String[]{"Uniforme", "Papelería"});

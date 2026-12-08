@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package ec.edu.espe.unistock.view;
 
 /**
@@ -9,14 +5,20 @@ package ec.edu.espe.unistock.view;
  * @author Francisco Demera, Bytes & Fabric Devs, @ESPE
  */
 public class FrmSplashScreen extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmSplashScreen.class.getName());
+    private javax.swing.Timer timer;
 
     /**
      * Creates new form FrmSplashScreen
      */
     public FrmSplashScreen() {
         initComponents();
+        timer = new javax.swing.Timer(5000, e -> {
+            GoToLogIn();
+        });
+        timer.setRepeats(false);
+        timer.start();
     }
 
     /**
@@ -217,11 +219,16 @@ public class FrmSplashScreen extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
-    private void btnContinueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnContinueActionPerformed
+    private void GoToLogIn() {
+        if (timer != null && timer.isRunning()) {
+            timer.stop();
+        }
         FrmLogIn frmLogIn = new FrmLogIn();
         this.setVisible(false);
         frmLogIn.setVisible(true);
+    }
+    private void btnContinueActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnContinueActionPerformed
+        GoToLogIn();
     }//GEN-LAST:event_btnContinueActionPerformed
 
     /**

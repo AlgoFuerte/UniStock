@@ -2,9 +2,9 @@ package ec.edu.espe.unistock.view;
 
 /**
  *
- * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
+ * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs,
+ * @ESPE
  */
-
 import ec.edu.espe.unistock.controller.StationeryController;
 import ec.edu.espe.unistock.controller.UniformController;
 
@@ -53,34 +53,45 @@ public class CatalogMenuView {
                     stationeryService.registerType(type);
                     System.out.println("Tipo de articulo procesado.");
                 }
-                case 5 -> listCatalogs();
-                case 0 -> inCatalogsMenu = false;
-                default -> System.out.println("Opcion invalida.");
+                case 5 ->
+                    listCatalogs();
+                case 0 ->
+                    inCatalogsMenu = false;
+                default ->
+                    System.out.println("Opcion invalida.");
             }
         }
     }
 
     private void listCatalogs() {
         System.out.println("\n--- CATALOGOS REGISTRADOS ---");
-        
+
         System.out.println("Tallas:");
         var sizes = uniformService.getRegisteredSizes();
         sizes.resetIteration();
-        while (sizes.hasNext()) System.out.println("  - " + sizes.next());
+        while (sizes.hasNext()) {
+            System.out.println("  - " + sizes.next());
+        }
 
         System.out.println("Colegios:");
         var schools = uniformService.getRegisteredSchools();
         schools.resetIteration();
-        while (schools.hasNext()) System.out.println("  - " + schools.next());
+        while (schools.hasNext()) {
+            System.out.println("  - " + schools.next());
+        }
 
         System.out.println("Marcas:");
         var brands = stationeryService.getRegisteredBrands();
         brands.resetIteration();
-        while (brands.hasNext()) System.out.println("  - " + brands.next());
+        while (brands.hasNext()) {
+            System.out.println("  - " + brands.next());
+        }
 
         System.out.println("Tipos:");
         var types = stationeryService.getRegisteredTypes();
         types.resetIteration();
-        while (types.hasNext()) System.out.println("  - " + types.next());
+        while (types.hasNext()) {
+            System.out.println("  - " + types.next());
+        }
     }
 }

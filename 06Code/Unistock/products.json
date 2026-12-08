@@ -124,5 +124,14 @@
     "stock": 12,
     "size": "S",
     "school": "Conocoto"
+  },
+  {
+    "id": 17,
+    "category": "STATIONERY",
+    "name": "Globos dde colores",
+    "price": 0.15,
+    "stock": 14,
+    "brand": "Bic",
+    "type": "Papelería"
   }
 ]

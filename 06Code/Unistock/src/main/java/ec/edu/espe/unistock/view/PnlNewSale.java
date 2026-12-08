@@ -21,7 +21,9 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
-/** Nueva venta: productos a la izquierda, carrito y totales a la derecha. */
+/**
+ * Nueva venta: productos a la izquierda, carrito y totales a la derecha.
+ */
 class PnlNewSale extends Pnl {
 
     private final JTextField search = new JTextField(16);
@@ -70,9 +72,17 @@ class PnlNewSale extends Pnl {
         });
         search.setFont(Ui.BODY);
         search.getDocument().addDocumentListener(new DocumentListener() {
-            public void insertUpdate(DocumentEvent e) { loadProducts(); }
-            public void removeUpdate(DocumentEvent e) { loadProducts(); }
-            public void changedUpdate(DocumentEvent e) { loadProducts(); }
+            public void insertUpdate(DocumentEvent e) {
+                loadProducts();
+            }
+
+            public void removeUpdate(DocumentEvent e) {
+                loadProducts();
+            }
+
+            public void changedUpdate(DocumentEvent e) {
+                loadProducts();
+            }
         });
         qty.setFont(Ui.BODY);
         qty.setPreferredSize(new Dimension(70, 34));

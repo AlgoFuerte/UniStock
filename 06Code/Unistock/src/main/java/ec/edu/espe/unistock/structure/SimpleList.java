@@ -2,9 +2,9 @@ package ec.edu.espe.unistock.structure;
 
 /**
  *
- * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
+ * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs,
+ * @ESPE
  */
-
 import java.util.NoSuchElementException;
 import java.util.Objects;
 

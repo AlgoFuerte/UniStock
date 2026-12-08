@@ -2,9 +2,9 @@ package ec.edu.espe.unistock.view;
 
 /**
  *
- * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
+ * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs,
+ * @ESPE
  */
-
 import ec.edu.espe.unistock.model.Role;
 import ec.edu.espe.unistock.model.Sale;
 import ec.edu.espe.unistock.model.User;
@@ -207,7 +207,8 @@ public class UniStock {
                 saleService.exportReportCSV(fileName);
                 System.out.println("Proceso de exportacion de ventas finalizado.");
             }
-            default -> System.out.println("Opcion invalida.");
+            default ->
+                System.out.println("Opcion invalida.");
         }
     }
 
@@ -225,9 +226,12 @@ public class UniStock {
                 System.out.println("1. ADMINISTRATOR  2. SALESPERSON  3. CUSTOMER");
                 int roleOption = console.readInt("Rol: ");
                 Role role = switch (roleOption) {
-                    case 1 -> Role.ADMINISTRATOR;
-                    case 2 -> Role.SALESPERSON;
-                    default -> Role.CUSTOMER;
+                    case 1 ->
+                        Role.ADMINISTRATOR;
+                    case 2 ->
+                        Role.SALESPERSON;
+                    default ->
+                        Role.CUSTOMER;
                 };
 
                 try {
@@ -256,7 +260,8 @@ public class UniStock {
                 userService.exportReportCSV(fileName);
                 System.out.println("Proceso de exportacion de usuarios finalizado.");
             }
-            default -> System.out.println("Opcion invalida.");
+            default ->
+                System.out.println("Opcion invalida.");
         }
     }
 

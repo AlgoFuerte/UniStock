@@ -17,7 +17,10 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
-/** Inventario / catálogo de productos con búsqueda y filtro. Clientes: solo lectura y sin cifras de stock. */
+/**
+ * Inventario / catálogo de productos con búsqueda y filtro. Clientes: solo
+ * lectura y sin cifras de stock.
+ */
 class PnlProducts extends Pnl {
 
     private final boolean customer;
@@ -53,9 +56,17 @@ class PnlProducts extends Pnl {
         search.setFont(Ui.BODY);
         category.setFont(Ui.BODY);
         search.getDocument().addDocumentListener(new DocumentListener() {
-            public void insertUpdate(DocumentEvent e) { refresh(); }
-            public void removeUpdate(DocumentEvent e) { refresh(); }
-            public void changedUpdate(DocumentEvent e) { refresh(); }
+            public void insertUpdate(DocumentEvent e) {
+                refresh();
+            }
+
+            public void removeUpdate(DocumentEvent e) {
+                refresh();
+            }
+
+            public void changedUpdate(DocumentEvent e) {
+                refresh();
+            }
         });
         category.addActionListener(e -> refresh());
         JPanel filter = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));

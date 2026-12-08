@@ -51,11 +51,16 @@ public class CatalogController {
 
     public SimpleList<String> getByIndex(int index) {
         return switch (index) {
-            case 0 -> brands;
-            case 1 -> types;
-            case 2 -> schools;
-            case 3 -> sizes;
-            default -> new SimpleList<>();
+            case 0 ->
+                brands;
+            case 1 ->
+                types;
+            case 2 ->
+                schools;
+            case 3 ->
+                sizes;
+            default ->
+                new SimpleList<>();
         };
     }
 
@@ -123,41 +128,59 @@ public class CatalogController {
 
     private void setByIndex(int index, SimpleList<String> list) {
         switch (index) {
-            case 0 -> brands = list;
-            case 1 -> types = list;
-            case 2 -> schools = list;
-            case 3 -> sizes = list;
+            case 0 ->
+                brands = list;
+            case 1 ->
+                types = list;
+            case 2 ->
+                schools = list;
+            case 3 ->
+                sizes = list;
         }
     }
 
-        private String getCollectionName(int index) {
+    private String getCollectionName(int index) {
         return switch (index) {
-            case 0 -> "brands";
-            case 1 -> "types";
-            case 2 -> "schools";
-            case 3 -> "sizes";
-            default -> "brands";
+            case 0 ->
+                "brands";
+            case 1 ->
+                "types";
+            case 2 ->
+                "schools";
+            case 3 ->
+                "sizes";
+            default ->
+                "brands";
         };
     }
 
     private String getFieldName(int index) {
         return switch (index) {
-            case 0 -> "name";
-            case 1 -> "name";
-            case 2 -> "name";
-            case 3 -> "name";
-            default -> "name";
+            case 0 ->
+                "name";
+            case 1 ->
+                "name";
+            case 2 ->
+                "name";
+            case 3 ->
+                "name";
+            default ->
+                "name";
         };
     }
 
-    
     private String getFileName(int index) {
         return switch (index) {
-            case 0 -> "brands.json";
-            case 1 -> "types.json";
-            case 2 -> "schools.json";
-            case 3 -> "sizes.json";
-            default -> "brands.json";
+            case 0 ->
+                "brands.json";
+            case 1 ->
+                "types.json";
+            case 2 ->
+                "schools.json";
+            case 3 ->
+                "sizes.json";
+            default ->
+                "brands.json";
         };
     }
 }

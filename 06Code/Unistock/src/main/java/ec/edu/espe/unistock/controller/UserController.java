@@ -2,9 +2,9 @@ package ec.edu.espe.unistock.controller;
 
 /**
  *
-- @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
+ * - @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric
+ * Devs, @ESPE
  */
-
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Updates;
@@ -39,7 +39,10 @@ public class UserController {
         migratePlainPasswords();
     }
 
-    /** Convierte a hash las contraseñas que estaban guardadas en texto plano (datos antiguos). */
+    /**
+     * Convierte a hash las contraseñas que estaban guardadas en texto plano
+     * (datos antiguos).
+     */
     private void migratePlainPasswords() {
         SimpleList<User> migrated = new SimpleList<>();
         boolean changed = false;

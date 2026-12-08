@@ -13,14 +13,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Generador mínimo de PDF (tablas con paginación) sin librerías externas.
- * Usa las fuentes estándar Helvetica / Helvetica-Bold, codificación WinAnsi (tildes y ñ).
+ * Generador mínimo de PDF (tablas con paginación) sin librerías externas. Usa
+ * las fuentes estándar Helvetica / Helvetica-Bold, codificación WinAnsi (tildes
+ * y ñ).
  */
 public class PdfReport {
 
     // Anchos AFM de Helvetica y Helvetica-Bold para los caracteres 32..126 (unidades de 1/1000 em)
-    private static final int[] W_REG = {278,278,355,556,556,889,667,221,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,222,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584};
-    private static final int[] W_BOLD = {278,333,474,556,556,889,722,278,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,278,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584};
+    private static final int[] W_REG = {278, 278, 355, 556, 556, 889, 667, 221, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 222, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584};
+    private static final int[] W_BOLD = {278, 333, 474, 556, 556, 889, 722, 278, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 278, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584};
 
     private static final Charset WIN = Charset.forName("windows-1252");
     private static final String NAVY = "0.039 0.137 0.318";
@@ -46,7 +47,9 @@ public class PdfReport {
         newPage(true);
     }
 
-    /** Párrafo de texto simple (una línea). */
+    /**
+     * Párrafo de texto simple (una línea).
+     */
     public void heading(String text) {
         ensure(34);
         y -= 8;
@@ -61,9 +64,9 @@ public class PdfReport {
     }
 
     /**
-     * @param weights  proporción del ancho de cada columna
-     * @param right    true = alinear a la derecha (números)
-     * @param totals   fila final en negrita (puede ser null)
+     * @param weights proporción del ancho de cada columna
+     * @param right true = alinear a la derecha (números)
+     * @param totals fila final en negrita (puede ser null)
      */
     public void table(String[] headers, float[] weights, boolean[] right, List<String[]> rows, String[] totals) {
         float usable = pw - 2 * margin;
@@ -154,7 +157,6 @@ public class PdfReport {
     }
 
     // ---------------------------------------------------------------- internos
-
     private void newPage(boolean first) {
         cur = new StringBuilder();
         pages.add(cur);

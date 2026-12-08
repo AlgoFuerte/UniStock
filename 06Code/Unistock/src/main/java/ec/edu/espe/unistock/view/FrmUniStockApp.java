@@ -224,9 +224,12 @@ public class FrmUniStockApp extends JFrame {
 
     private boolean allowed(String key) {
         return switch (key) {
-            case "newsale" -> ctx.role().canRegisterSales();
-            case "register" -> ctx.role().canManageProducts();
-            default -> ctx.role() == Role.ADMINISTRATOR;
+            case "newsale" ->
+                ctx.role().canRegisterSales();
+            case "register" ->
+                ctx.role().canManageProducts();
+            default ->
+                ctx.role() == Role.ADMINISTRATOR;
         };
     }
 

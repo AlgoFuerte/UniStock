@@ -29,7 +29,9 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.AbstractBorder;
 
-/** Pantalla de inicio de sesión. */
+/**
+ * Pantalla de inicio de sesión.
+ */
 public class FrmLogIn extends JFrame {
 
     private static final int MAX_ATTEMPTS = 5;
@@ -115,7 +117,8 @@ public class FrmLogIn extends JFrame {
         pwdPassword.setEchoChar('•');
         box.add(pwdPassword);
 
-        JLabel show = Ui.link("Mostrar contraseña", Ui.BLUE, () -> { });
+        JLabel show = Ui.link("Mostrar contraseña", Ui.BLUE, () -> {
+        });
         for (java.awt.event.MouseListener ml : show.getMouseListeners()) {
             show.removeMouseListener(ml);
         }
@@ -158,14 +161,12 @@ public class FrmLogIn extends JFrame {
                         repaint();
                     }
 
-
                     @Override
                     public void mouseClicked(MouseEvent e) {
                         doLogin();
                     }
                 });
             }
-
 
             @Override
             protected void paintComponent(Graphics g) {

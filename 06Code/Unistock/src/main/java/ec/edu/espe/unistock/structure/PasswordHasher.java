@@ -32,7 +32,10 @@ public final class PasswordHasher {
                 + "$" + Base64.getEncoder().encodeToString(key);
     }
 
-    /** Compara en tiempo constante. Si lo guardado aún es texto plano (datos antiguos), compara directo. */
+    /**
+     * Compara en tiempo constante. Si lo guardado aún es texto plano (datos
+     * antiguos), compara directo.
+     */
     public static boolean verify(String password, String stored) {
         if (password == null || stored == null) {
             return false;

@@ -24,7 +24,7 @@ public class FrmSales extends javax.swing.JFrame {
     /**
      * Creates new form FrmSales
      */
-        private final SaleController saleController;
+    private final SaleController saleController;
 
     public FrmSales() {
         this(new SaleController(new ProductController(new UniformController(), new StationeryController())));
@@ -63,7 +63,6 @@ public class FrmSales extends javax.swing.JFrame {
             });
         }
     }
-
 
     /**
      * This method is called from within the constructor to initialize the form.

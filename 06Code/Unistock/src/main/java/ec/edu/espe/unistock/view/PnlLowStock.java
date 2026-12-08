@@ -10,7 +10,9 @@ import java.util.List;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
-/** Productos con menos de 10 unidades. */
+/**
+ * Productos con menos de 10 unidades.
+ */
 class PnlLowStock extends Pnl {
 
     private final DefaultTableModel model = new DefaultTableModel(

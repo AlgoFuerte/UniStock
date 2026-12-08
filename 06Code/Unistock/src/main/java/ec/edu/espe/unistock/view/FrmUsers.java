@@ -54,7 +54,10 @@ public class FrmUsers extends JFrame {
     private JButton btnClose;
     private Runnable onBack;
 
-    /** Permite mostrar esta pantalla dentro del menú principal en lugar de una ventana aparte. */
+    /**
+     * Permite mostrar esta pantalla dentro del menú principal en lugar de una
+     * ventana aparte.
+     */
     public void embed(Runnable onBack) {
         this.onBack = onBack;
         btnClose.setVisible(false);
@@ -86,12 +89,21 @@ public class FrmUsers extends JFrame {
         GridBagConstraints c = new GridBagConstraints();
         c.insets = new Insets(6, 8, 6, 8);
         c.anchor = GridBagConstraints.WEST;
-        c.gridx = 0; c.gridy = 0; form.add(new JLabel("Usuario"), c);
-        c.gridx = 1; form.add(txtUserName, c);
-        c.gridx = 0; c.gridy = 1; form.add(new JLabel("Contraseña"), c);
-        c.gridx = 1; form.add(pwdPassword, c);
-        c.gridx = 0; c.gridy = 2; form.add(new JLabel("Rol"), c);
-        c.gridx = 1; form.add(cmbRole, c);
+        c.gridx = 0;
+        c.gridy = 0;
+        form.add(new JLabel("Usuario"), c);
+        c.gridx = 1;
+        form.add(txtUserName, c);
+        c.gridx = 0;
+        c.gridy = 1;
+        form.add(new JLabel("Contraseña"), c);
+        c.gridx = 1;
+        form.add(pwdPassword, c);
+        c.gridx = 0;
+        c.gridy = 2;
+        form.add(new JLabel("Rol"), c);
+        c.gridx = 1;
+        form.add(cmbRole, c);
 
         cmbRole.setRenderer(new DefaultListCellRenderer() {
             @Override
@@ -107,7 +119,10 @@ public class FrmUsers extends JFrame {
 
         JButton btnAdd = styledButton("Agregar");
         btnAdd.addActionListener(e -> addUser());
-        c.gridx = 1; c.gridy = 3; c.anchor = GridBagConstraints.EAST; form.add(btnAdd, c);
+        c.gridx = 1;
+        c.gridy = 3;
+        c.anchor = GridBagConstraints.EAST;
+        form.add(btnAdd, c);
 
         tblUsers.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tblUsers.setRowHeight(24);

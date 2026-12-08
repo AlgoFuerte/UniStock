@@ -4,19 +4,304 @@
  */
 package ec.edu.espe.unistock.view;
 
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.Insets;
+import javax.swing.BorderFactory;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.border.EmptyBorder;
+import javax.swing.border.LineBorder;
+
 /**
  *
  * @author Leslye Cuichan, Byte & Fabric Devs, @eESPE
  */
 public class FrmCatalog extends javax.swing.JFrame {
+
     private final ec.edu.espe.unistock.controller.CatalogController catalogController = new ec.edu.espe.unistock.controller.CatalogController();
     private final javax.swing.DefaultListModel<String> listModel = new javax.swing.DefaultListModel<>();
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmCatalog.class.getName());
+    private static final Color BACKGROUND_COLOR = new Color(240, 245, 250);
+    private static final Color PRIMARY_NAVY = new Color(10, 35, 81);
+    private static final Color TEXT_DARK = new Color(15, 23, 42);
+    private static final Color TEXT_MUTED = new Color(100, 116, 139);
+    private static final Color BORDER_SUBTLE = new Color(218, 226, 236);
+    private static final Color DANGER_RED = new Color(220, 38, 38);
 
-
-        public FrmCatalog() {
+    public FrmCatalog() {
         initComponents();
+        setupResponsiveLayout();
+        setExtendedState(JFrame.MAXIMIZED_BOTH);
         lstInv.setModel(listModel);
+        lstInv.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        loadCatalogData();
+    }
+
+    private void setupResponsiveLayout() {
+        jPanel5.removeAll();
+        jPanel5.setBackground(BACKGROUND_COLOR);
+        jPanel5.setLayout(new BorderLayout(24, 24));
+        jPanel5.setBorder(new EmptyBorder(28, 32, 32, 32));
+
+        jPanel5.add(buildHeaderPanel(), BorderLayout.NORTH);
+        jPanel5.add(buildContentGrid(), BorderLayout.CENTER);
+
+        getContentPane().removeAll();
+        getContentPane().setLayout(new BorderLayout());
+        getContentPane().add(jPanel5, BorderLayout.CENTER);
+        revalidate();
+        repaint();
+    }
+
+    private JPanel buildHeaderPanel() {
+        JPanel headerPanel = new JPanel(new BorderLayout());
+        headerPanel.setOpaque(false);
+
+        JPanel titleContainer = new JPanel(new GridBagLayout());
+        titleContainer.setOpaque(false);
+
+        GridBagConstraints titleConstraints = new GridBagConstraints();
+        titleConstraints.gridx = 0;
+        titleConstraints.gridy = 0;
+        titleConstraints.anchor = GridBagConstraints.WEST;
+
+        jLabel1.setFont(new Font("Georgia", Font.BOLD, 28));
+        jLabel1.setForeground(TEXT_DARK);
+        jLabel1.setText("Catálogos");
+        titleContainer.add(jLabel1, titleConstraints);
+
+        titleConstraints.gridy = 1;
+        titleConstraints.insets = new Insets(4, 0, 0, 0);
+        JLabel subtitleLabel = new JLabel("Administración de marcas, tipos, colegios y tallas");
+        subtitleLabel.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        subtitleLabel.setForeground(TEXT_MUTED);
+        titleContainer.add(subtitleLabel, titleConstraints);
+
+        stylePrimaryButton(btnMainMenu, "Menú Principal");
+
+        JPanel actionContainer = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        actionContainer.setOpaque(false);
+        actionContainer.add(btnMainMenu);
+
+        headerPanel.add(titleContainer, BorderLayout.WEST);
+        headerPanel.add(actionContainer, BorderLayout.EAST);
+        return headerPanel;
+    }
+
+    private JPanel buildContentGrid() {
+        JPanel gridPanel = new JPanel(new GridBagLayout());
+        gridPanel.setOpaque(false);
+
+        GridBagConstraints constraints = new GridBagConstraints();
+        constraints.gridy = 0;
+        constraints.fill = GridBagConstraints.BOTH;
+        constraints.weighty = 1.0;
+
+        constraints.gridx = 0;
+        constraints.weightx = 0.5;
+        constraints.insets = new Insets(0, 0, 0, 14);
+        gridPanel.add(buildRegistrationCard(), constraints);
+
+        constraints.gridx = 1;
+        constraints.weightx = 0.5;
+        constraints.insets = new Insets(0, 14, 0, 0);
+        gridPanel.add(buildInventoryCard(), constraints);
+
+        return gridPanel;
+    }
+
+    private JPanel buildRegistrationCard() {
+        JPanel cardPanel = createCardContainer();
+        cardPanel.setLayout(new BorderLayout(0, 20));
+
+        JLabel cardTitle = new JLabel("Nuevo registro");
+        cardTitle.setFont(new Font("Georgia", Font.BOLD, 18));
+        cardTitle.setForeground(TEXT_DARK);
+
+        pnlCatalogs.removeAll();
+        pnlCatalogs.setFont(new Font("SansSerif", Font.BOLD, 13));
+        pnlCatalogs.setBackground(Color.WHITE);
+
+        configureTabForm(pnlBrands, txtbrand, "Ingresar una marca nueva", txtBrands);
+        configureTabForm(pnlTypes, txtType, "Ingresar tipos de artículos", txtTypes);
+        configureTabForm(pnlSchools, txtSchool, "Ingresar una nueva institución", txtSchools);
+        pnlSizes.setOpaque(false);
+        configureTabForm(jPanel1, txtSize, "Ingresar valor para talla", txtSizes);
+
+        pnlCatalogs.addTab("Marcas", pnlBrands);
+        pnlCatalogs.addTab("Tipos", pnlTypes);
+        pnlCatalogs.addTab("Colegios", pnlSchools);
+        pnlCatalogs.addTab("Tallas", jPanel1);
+
+        JPanel buttonBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 12, 0));
+        buttonBar.setOpaque(false);
+
+        styleSecondaryButton(btnCancel, "Cancelar");
+        stylePrimaryButton(btnSave, "Guardar");
+
+        buttonBar.add(btnCancel);
+        buttonBar.add(btnSave);
+
+        cardPanel.add(cardTitle, BorderLayout.NORTH);
+        cardPanel.add(pnlCatalogs, BorderLayout.CENTER);
+        cardPanel.add(buttonBar, BorderLayout.SOUTH);
+        return cardPanel;
+    }
+
+    private void configureTabForm(JPanel container, JLabel label, String labelText, JTextField textField) {
+        container.removeAll();
+        container.setBackground(Color.WHITE);
+        container.setLayout(new GridBagLayout());
+        container.setBorder(new EmptyBorder(24, 20, 24, 20));
+
+        GridBagConstraints constraints = new GridBagConstraints();
+        constraints.gridx = 0;
+        constraints.gridy = 0;
+        constraints.weightx = 1.0;
+        constraints.fill = GridBagConstraints.HORIZONTAL;
+        constraints.anchor = GridBagConstraints.NORTHWEST;
+
+        label.setFont(new Font("SansSerif", Font.BOLD, 13));
+        label.setForeground(TEXT_DARK);
+        label.setText(labelText);
+        container.add(label, constraints);
+
+        constraints.gridy = 1;
+        constraints.insets = new Insets(10, 0, 0, 0);
+        styleTextField(textField);
+        container.add(textField, constraints);
+
+        constraints.gridy = 2;
+        constraints.weighty = 1.0;
+        JPanel spacer = new JPanel();
+        spacer.setOpaque(false);
+        container.add(spacer, constraints);
+    }
+
+    private JPanel buildInventoryCard() {
+        jPanel4.removeAll();
+        jPanel4.setBackground(Color.WHITE);
+        jPanel4.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(BORDER_SUBTLE, 1, true),
+                new EmptyBorder(24, 24, 24, 24)));
+        jPanel4.setLayout(new BorderLayout(0, 16));
+
+        JPanel topSection = new JPanel(new BorderLayout(12, 12));
+        topSection.setOpaque(false);
+
+        jLabel5.setFont(new Font("Georgia", Font.BOLD, 18));
+        jLabel5.setForeground(TEXT_DARK);
+        jLabel5.setText("Inventario de catálogos");
+
+        JPanel filterBar = new JPanel(new GridBagLayout());
+        filterBar.setOpaque(false);
+        GridBagConstraints filterConstraints = new GridBagConstraints();
+
+        JLabel filterLabel = new JLabel("Categoría:");
+        filterLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
+        filterLabel.setForeground(TEXT_DARK);
+        filterConstraints.gridx = 0;
+        filterConstraints.insets = new Insets(0, 0, 0, 10);
+        filterBar.add(filterLabel, filterConstraints);
+
+        cmbCat.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        cmbCat.setBackground(Color.WHITE);
+        cmbCat.setForeground(TEXT_DARK);
+        cmbCat.setPreferredSize(new Dimension(200, 36));
+        cmbCat.setModel(new DefaultComboBoxModel<>(new String[]{"Marcas", "Tipos", "Colegios", "Tallas"}));
+        cmbCat.addActionListener(e -> loadCatalogData());
+        filterConstraints.gridx = 1;
+        filterConstraints.weightx = 1.0;
+        filterConstraints.fill = GridBagConstraints.HORIZONTAL;
+        filterBar.add(cmbCat, filterConstraints);
+
+        stylePrimaryButton(jButton1, "Buscar");
+        filterConstraints.gridx = 2;
+        filterConstraints.weightx = 0;
+        filterConstraints.fill = GridBagConstraints.NONE;
+        filterConstraints.insets = new Insets(0, 10, 0, 0);
+        filterBar.add(jButton1, filterConstraints);
+
+        topSection.add(jLabel5, BorderLayout.NORTH);
+        topSection.add(filterBar, BorderLayout.SOUTH);
+
+        lstInv.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        lstInv.setForeground(TEXT_DARK);
+        lstInv.setFixedCellHeight(36);
+        lstInv.setBorder(new EmptyBorder(4, 10, 4, 10));
+        jScrollPane2.setViewportView(lstInv);
+        jScrollPane2.setBorder(new LineBorder(BORDER_SUBTLE, 1, true));
+
+        JPanel footerBar = new JPanel(new FlowLayout(FlowLayout.RIGHT, 0, 0));
+        footerBar.setOpaque(false);
+        styleDangerButton(btnDelete, "Eliminar seleccionado");
+        footerBar.add(btnDelete);
+
+        jPanel4.add(topSection, BorderLayout.NORTH);
+        jPanel4.add(jScrollPane2, BorderLayout.CENTER);
+        jPanel4.add(footerBar, BorderLayout.SOUTH);
+        return jPanel4;
+    }
+
+    private JPanel createCardContainer() {
+        JPanel card = new JPanel();
+        card.setBackground(Color.WHITE);
+        card.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(BORDER_SUBTLE, 1, true),
+                new EmptyBorder(24, 24, 24, 24)));
+        return card;
+    }
+
+    private void styleTextField(JTextField textField) {
+        textField.setFont(new Font("SansSerif", Font.PLAIN, 14));
+        textField.setForeground(TEXT_DARK);
+        textField.setPreferredSize(new Dimension(0, 38));
+        textField.setBorder(BorderFactory.createCompoundBorder(
+                new LineBorder(BORDER_SUBTLE, 1, true),
+                new EmptyBorder(6, 12, 6, 12)));
+    }
+
+    private void stylePrimaryButton(JButton button, String text) {
+        button.setText(text);
+        button.setBackground(PRIMARY_NAVY);
+        button.setForeground(Color.WHITE);
+        button.setFont(new Font("SansSerif", Font.BOLD, 13));
+        button.setFocusPainted(false);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.setPreferredSize(new Dimension(130, 36));
+    }
+
+    private void styleSecondaryButton(JButton button, String text) {
+        button.setText(text);
+        button.setBackground(Color.WHITE);
+        button.setForeground(TEXT_DARK);
+        button.setFont(new Font("SansSerif", Font.BOLD, 13));
+        button.setFocusPainted(false);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.setBorder(new LineBorder(BORDER_SUBTLE, 1, true));
+        button.setPreferredSize(new Dimension(120, 36));
+    }
+
+    private void styleDangerButton(JButton button, String text) {
+        button.setText(text);
+        button.setBackground(DANGER_RED);
+        button.setForeground(Color.WHITE);
+        button.setFont(new Font("SansSerif", Font.BOLD, 13));
+        button.setFocusPainted(false);
+        button.setCursor(new Cursor(Cursor.HAND_CURSOR));
+        button.setPreferredSize(new Dimension(180, 36));
     }
 
     private void loadCatalogData() {
@@ -30,21 +315,30 @@ public class FrmCatalog extends javax.swing.JFrame {
 
     private void clearCurrentTab() {
         switch (pnlCatalogs.getSelectedIndex()) {
-            case 0 -> txtBrands.setText("");
-            case 1 -> txtTypes.setText("");
-            case 2 -> txtSchools.setText("");
-            case 3 -> txtSizes.setText("");
+            case 0 ->
+                txtBrands.setText("");
+            case 1 ->
+                txtTypes.setText("");
+            case 2 ->
+                txtSchools.setText("");
+            case 3 ->
+                txtSizes.setText("");
         }
     }
 
     private void saveCurrentTab() {
         int tab = pnlCatalogs.getSelectedIndex();
         String value = switch (tab) {
-            case 0 -> txtBrands.getText().trim();
-            case 1 -> txtTypes.getText().trim();
-            case 2 -> txtSchools.getText().trim();
-            case 3 -> txtSizes.getText().trim();
-            default -> "";
+            case 0 ->
+                txtBrands.getText().trim();
+            case 1 ->
+                txtTypes.getText().trim();
+            case 2 ->
+                txtSchools.getText().trim();
+            case 3 ->
+                txtSizes.getText().trim();
+            default ->
+                "";
         };
 
         if (value.isEmpty()) {
@@ -72,8 +366,6 @@ public class FrmCatalog extends javax.swing.JFrame {
             loadCatalogData();
         }
     }
-
-
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -422,7 +714,10 @@ public class FrmCatalog extends javax.swing.JFrame {
 
     private Runnable onBack;
 
-    /** Permite mostrar esta pantalla dentro del menú principal en lugar de una ventana aparte. */
+    /**
+     * Permite mostrar esta pantalla dentro del menú principal en lugar de una
+     * ventana aparte.
+     */
     public void embed(Runnable onBack) {
         this.onBack = onBack;
         btnMainMenu.setVisible(false);
@@ -439,21 +734,21 @@ public class FrmCatalog extends javax.swing.JFrame {
     }//GEN-LAST:event_btnMainMenuActionPerformed
 
     private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
-saveCurrentTab();        // TODO add your handling code here:
+        saveCurrentTab();        // TODO add your handling code here:
     }//GEN-LAST:event_btnSaveActionPerformed
 
     private void btnCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelActionPerformed
-clearCurrentTab();
+        clearCurrentTab();
         // TODO add your handling code here:
     }//GEN-LAST:event_btnCancelActionPerformed
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-loadCatalogData();
+        loadCatalogData();
         // TODO add your handling code here:
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
-deleteSelectedItem();
+        deleteSelectedItem();
         // TODO add your handling code here:
     }//GEN-LAST:event_btnDeleteActionPerformed
 

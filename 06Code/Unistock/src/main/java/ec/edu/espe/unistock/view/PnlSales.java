@@ -22,7 +22,10 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
-/** Reporte de ventas: tabla con fecha, vendedor, subtotal, IVA y total + detalle y exportación a PDF. */
+/**
+ * Reporte de ventas: tabla con fecha, vendedor, subtotal, IVA y total + detalle
+ * y exportación a PDF.
+ */
 class PnlSales extends Pnl {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -98,10 +101,14 @@ class PnlSales extends Pnl {
         LocalDate d = s.getDate().toLocalDate();
         LocalDate today = LocalDate.now();
         return switch (period.getSelectedIndex()) {
-            case 1 -> d.equals(today);
-            case 2 -> !d.isBefore(today.minusDays(6));
-            case 3 -> d.getMonth() == today.getMonth() && d.getYear() == today.getYear();
-            default -> true;
+            case 1 ->
+                d.equals(today);
+            case 2 ->
+                !d.isBefore(today.minusDays(6));
+            case 3 ->
+                d.getMonth() == today.getMonth() && d.getYear() == today.getYear();
+            default ->
+                true;
         };
     }
 

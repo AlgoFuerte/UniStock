@@ -2,9 +2,9 @@ package ec.edu.espe.unistock.view;
 
 /**
  *
- * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs, @ESPE
+ * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs,
+ * @ESPE
  */
-
 import java.math.BigDecimal;
 import java.util.Scanner;
 
