@@ -13,7 +13,7 @@ import ec.edu.espe.unistock.model.Role;
 import ec.edu.espe.unistock.model.Sale;
 import ec.edu.espe.unistock.model.SaleDetail;
 import ec.edu.espe.unistock.model.User;
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.SimpleList;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 

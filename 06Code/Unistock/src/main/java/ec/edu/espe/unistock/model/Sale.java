@@ -5,7 +5,7 @@ package ec.edu.espe.unistock.model;
  * @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric Devs,
  * @ESPE
  */
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.SimpleList;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;

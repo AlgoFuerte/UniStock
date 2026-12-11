@@ -40,5 +40,11 @@
     "size": "S",
     "name": "Medias Azules",
     "price": 3.45
+  },
+  {
+    "school": "Conocoto",
+    "size": "S",
+    "name": "Saco",
+    "price": 5.8
   }
 ]

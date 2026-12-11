@@ -10,10 +10,10 @@ import com.mongodb.client.model.Filters;
 import com.mongodb.client.model.Updates;
 import ec.edu.espe.unistock.model.Role;
 import ec.edu.espe.unistock.model.User;
-import ec.edu.espe.unistock.structure.FileHandler;
-import ec.edu.espe.unistock.structure.MongoConnection;
-import ec.edu.espe.unistock.structure.PasswordHasher;
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.FileHandler;
+import ec.edu.espe.unistock.utils.MongoConnection;
+import ec.edu.espe.unistock.utils.PasswordHasher;
+import ec.edu.espe.unistock.utils.SimpleList;
 import org.bson.Document;
 
 public class UserController {

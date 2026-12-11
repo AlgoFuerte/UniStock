@@ -13,7 +13,7 @@ import ec.edu.espe.unistock.controller.SaleController;
 import ec.edu.espe.unistock.controller.StationeryController;
 import ec.edu.espe.unistock.controller.UniformController;
 import ec.edu.espe.unistock.model.Sale;
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.SimpleList;
 import java.time.format.DateTimeFormatter;
 import javax.swing.table.DefaultTableModel;
 

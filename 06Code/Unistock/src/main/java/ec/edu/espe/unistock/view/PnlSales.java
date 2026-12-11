@@ -3,7 +3,7 @@ package ec.edu.espe.unistock.view;
 import ec.edu.espe.unistock.model.Product;
 import ec.edu.espe.unistock.model.Sale;
 import ec.edu.espe.unistock.model.SaleDetail;
-import ec.edu.espe.unistock.structure.PdfReport;
+import ec.edu.espe.unistock.utils.PdfReport;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;

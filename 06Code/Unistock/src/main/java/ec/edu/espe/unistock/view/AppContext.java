@@ -9,7 +9,7 @@ import ec.edu.espe.unistock.model.Role;
 import ec.edu.espe.unistock.model.Sale;
 import ec.edu.espe.unistock.model.SaleDetail;
 import ec.edu.espe.unistock.model.User;
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.SimpleList;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;

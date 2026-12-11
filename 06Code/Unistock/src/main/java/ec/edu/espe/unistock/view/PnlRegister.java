@@ -1,6 +1,6 @@
 package ec.edu.espe.unistock.view;
 
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.SimpleList;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Dimension;

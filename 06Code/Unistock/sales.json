@@ -222,5 +222,35 @@
         "quantity": 6
       }
     ]
+  },
+  {
+    "id": 15,
+    "date": "2026-12-09T14:29:39.997434600",
+    "sellerUsername": "admin",
+    "sellerRole": "ADMINISTRATOR",
+    "items": [
+      {
+        "productId": 12,
+        "productName": "Falda Gris",
+        "category": "UNIFORM",
+        "unitPrice": 13.5,
+        "quantity": 2
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "date": "2026-12-09T14:31:20.506311900",
+    "sellerUsername": "admin",
+    "sellerRole": "ADMINISTRATOR",
+    "items": [
+      {
+        "productId": 18,
+        "productName": "Saco",
+        "category": "UNIFORM",
+        "unitPrice": 5.8,
+        "quantity": 3
+      }
+    ]
   }
 ]

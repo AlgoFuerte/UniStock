@@ -5,11 +5,6 @@
         "role": "ADMINISTRATOR"
     },
     {
-        "username": "0",
-        "password": "pbkdf2$120000$XktMu+BHqzzn/SH15ic9EA\u003d\u003d$WAx34Q8Dfcci98BOBcDrPTN0MJO43EeCYrJ1fBc1ISM\u003d",
-        "role": "CUSTOMER"
-    },
-    {
         "username": "leslye",
         "password": "pbkdf2$120000$ZHYD8hg5LQMMoyqOVetnSA\u003d\u003d$aPsI0QsbJTgMWvS1RfdTKJ32pXlpGLGBBKUUGix5hlw\u003d",
         "role": "SALESPERSON"

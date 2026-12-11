@@ -85,7 +85,7 @@
     "category": "UNIFORM",
     "name": "Falda Gris",
     "price": 13.5,
-    "stock": 12,
+    "stock": 10,
     "size": "L",
     "school": "Conocoto"
   },
@@ -133,5 +133,14 @@
     "stock": 14,
     "brand": "Bic",
     "type": "Papelería"
+  },
+  {
+    "id": 18,
+    "category": "UNIFORM",
+    "name": "Saco",
+    "price": 5.8,
+    "stock": 31,
+    "size": "S",
+    "school": "Conocoto"
   }
 ]
