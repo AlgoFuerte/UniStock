@@ -8,7 +8,7 @@ package ec.edu.espe.unistock.view;
 import ec.edu.espe.unistock.model.Product;
 import ec.edu.espe.unistock.model.ProductCategory;
 import ec.edu.espe.unistock.controller.ProductController;
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.SimpleList;
 
 import java.math.BigDecimal;
 

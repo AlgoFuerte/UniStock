@@ -5,7 +5,7 @@ package ec.edu.espe.unistock.model;
  * - @author Dennis Criollo, Leslye Cuichan, Francisco Demera, Byte & Fabric
  * Devs, @ESPE
  */
-import ec.edu.espe.unistock.structure.PasswordHasher;
+import ec.edu.espe.unistock.utils.PasswordHasher;
 
 public class User {
 

@@ -1,4 +1,4 @@
-package ec.edu.espe.unistock.structure;
+package ec.edu.espe.unistock.utils;
 
 /**
  *

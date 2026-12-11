@@ -2,7 +2,7 @@ package ec.edu.espe.unistock.view;
 
 import ec.edu.espe.unistock.model.Product;
 import ec.edu.espe.unistock.model.Role;
-import ec.edu.espe.unistock.structure.PdfReport;
+import ec.edu.espe.unistock.utils.PdfReport;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.io.File;

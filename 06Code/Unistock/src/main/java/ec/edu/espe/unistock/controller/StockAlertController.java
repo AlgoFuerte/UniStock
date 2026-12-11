@@ -6,7 +6,7 @@ package ec.edu.espe.unistock.controller;
  * @ESPE
  */
 import ec.edu.espe.unistock.model.Product;
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.SimpleList;
 
 public class StockAlertController {
 

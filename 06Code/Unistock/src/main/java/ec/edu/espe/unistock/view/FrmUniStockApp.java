@@ -123,6 +123,12 @@ public class FrmUniStockApp extends JFrame {
         Ui.NavItem out = new Ui.NavItem("Cerrar sesión", this::logout);
         out.setAlignmentX(Component.LEFT_ALIGNMENT);
         bottom.add(out);
+        bottom.add(Box.createVerticalStrut(4));
+
+        Ui.NavItem exit = new Ui.NavItem("Salir", this::exitApp);
+        exit.setAlignmentX(Component.LEFT_ALIGNMENT);
+        bottom.add(exit);
+
         side.add(bottom, BorderLayout.SOUTH);
         return side;
     }
@@ -237,6 +243,19 @@ public class FrmUniStockApp extends JFrame {
         Session.logout();
         dispose();
         new FrmLogIn().setVisible(true);
+    }
+
+    private void exitApp() {
+        int opt = javax.swing.JOptionPane.showConfirmDialog(
+                this,
+                "¿Está seguro de que desea salir de UniStock?",
+                "Salir del sistema",
+                javax.swing.JOptionPane.YES_NO_OPTION,
+                javax.swing.JOptionPane.QUESTION_MESSAGE
+        );
+        if (opt == javax.swing.JOptionPane.YES_OPTION) {
+            System.exit(0);
+        }
     }
 
     public static void main(String[] args) {

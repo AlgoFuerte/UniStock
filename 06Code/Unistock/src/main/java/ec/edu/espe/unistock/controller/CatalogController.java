@@ -2,9 +2,9 @@ package ec.edu.espe.unistock.controller;
 
 import com.mongodb.client.MongoCollection;
 import com.mongodb.client.model.Filters;
-import ec.edu.espe.unistock.structure.FileHandler;
-import ec.edu.espe.unistock.structure.MongoConnection;
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.FileHandler;
+import ec.edu.espe.unistock.utils.MongoConnection;
+import ec.edu.espe.unistock.utils.SimpleList;
 import java.util.regex.Pattern;
 import org.bson.Document;
 

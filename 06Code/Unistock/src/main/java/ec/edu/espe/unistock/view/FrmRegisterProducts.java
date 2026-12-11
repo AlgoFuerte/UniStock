@@ -5,7 +5,7 @@ import ec.edu.espe.unistock.controller.StationeryController;
 import ec.edu.espe.unistock.controller.UniformController;
 import ec.edu.espe.unistock.model.Product;
 
-import ec.edu.espe.unistock.structure.SimpleList;
+import ec.edu.espe.unistock.utils.SimpleList;
 import java.math.BigDecimal;
 import javax.swing.JComboBox;
 import javax.swing.JOptionPane;

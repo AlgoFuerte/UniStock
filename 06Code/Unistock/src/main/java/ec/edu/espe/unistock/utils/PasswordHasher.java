@@ -1,4 +1,4 @@
-package ec.edu.espe.unistock.structure;
+package ec.edu.espe.unistock.utils;
 
 import java.security.MessageDigest;
 import java.security.SecureRandom;

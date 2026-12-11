@@ -2,7 +2,7 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
  */
-package ec.edu.espe.unistock.structure;
+package ec.edu.espe.unistock.utils;
 
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
@@ -70,22 +70,27 @@ public final class MongoConnection {
         database = null;
     }
 
-    private static String readUri() {
+private static String readUri() {
         String env = System.getenv(ENV_VAR);
         if (env != null && !env.isBlank()) {
             return env.trim();
         }
+        Properties props = new Properties();
         File file = new File(CONFIG_FILE);
-        if (!file.exists()) {
-            return null;
+        if (file.exists()) {
+            try (FileReader reader = new FileReader(file)) {
+                props.load(reader);
+            } catch (IOException ignored) {
+            }
+        } else {
+            try (var in = MongoConnection.class.getResourceAsStream("/" + CONFIG_FILE)) {
+                if (in != null) {
+                    props.load(in);
+                }
+            } catch (IOException ignored) {
+            }
         }
-        try (FileReader reader = new FileReader(file)) {
-            Properties props = new Properties();
-            props.load(reader);
-            String uri = props.getProperty("uri");
-            return (uri == null || uri.isBlank()) ? null : uri.trim();
-        } catch (IOException e) {
-            return null;
-        }
+        String uri = props.getProperty("uri");
+        return (uri == null || uri.isBlank()) ? null : uri.trim();
     }
 }
