@@ -16,9 +16,6 @@ import javax.swing.JTable;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Productos con menos de 10 unidades.
- */
 class PnlLowStock extends Pnl {
 
     private final DefaultTableModel model = new DefaultTableModel(

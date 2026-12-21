@@ -21,9 +21,6 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Nueva venta: productos a la izquierda, carrito y totales a la derecha.
- */
 class PnlNewSale extends Pnl {
 
     private final JTextField search = new JTextField(16);
@@ -87,7 +84,6 @@ class PnlNewSale extends Pnl {
         qty.setFont(Ui.BODY);
         qty.setPreferredSize(new Dimension(70, 34));
 
-        // ---- izquierda: catálogo
         Ui.Card left = new Ui.Card(Ui.BLUE);
         left.setLayout(new BorderLayout(0, 10));
         JPanel lt = new JPanel(new BorderLayout());
@@ -108,7 +104,6 @@ class PnlNewSale extends Pnl {
         add.add(Ui.label("(o doble clic sobre el producto)", Ui.SMALL, Ui.MUTED));
         left.add(add, BorderLayout.SOUTH);
 
-        // ---- derecha: carrito
         Ui.Card right = new Ui.Card(Ui.GOLD);
         right.setLayout(new BorderLayout(0, 10));
         JPanel rt = new JPanel(new BorderLayout());

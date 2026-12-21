@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espe.unistock.view;
 
 /**
@@ -54,10 +50,6 @@ public class FrmUsers extends JFrame {
     private JButton btnClose;
     private Runnable onBack;
 
-    /**
-     * Permite mostrar esta pantalla dentro del menú principal en lugar de una
-     * ventana aparte.
-     */
     public void embed(Runnable onBack) {
         this.onBack = onBack;
         btnClose.setVisible(false);

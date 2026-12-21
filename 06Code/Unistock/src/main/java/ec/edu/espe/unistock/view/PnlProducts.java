@@ -17,10 +17,6 @@ import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Inventario / catálogo de productos con búsqueda y filtro. Clientes: solo
- * lectura y sin cifras de stock.
- */
 class PnlProducts extends Pnl {
 
     private final boolean customer;

@@ -14,10 +14,6 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
-/**
- * Datos compartidos por las pantallas del menú principal para el usuario con
- * sesión iniciada.
- */
 final class AppContext {
 
     static final int LOW_STOCK_LIMIT = 10;
@@ -33,10 +29,6 @@ final class AppContext {
         reload();
     }
 
-    /**
-     * Vuelve a leer productos y ventas (por ejemplo, después de registrar una
-     * venta).
-     */
     final void reload() {
         this.uniforms = new UniformController();
         this.stationery = new StationeryController();
@@ -69,10 +61,6 @@ final class AppContext {
         return out;
     }
 
-    /**
-     * Administrador: todas las ventas. Vendedor: solo las suyas. Cliente:
-     * ninguna.
-     */
     List<Sale> salesList() {
         List<Sale> out = new ArrayList<>();
         if (role() == Role.CUSTOMER) {

@@ -29,9 +29,6 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.AbstractBorder;
 
-/**
- * Pantalla de inicio de sesión.
- */
 public class FrmLogIn extends JFrame {
 
     private static final int MAX_ATTEMPTS = 5;
@@ -267,7 +264,7 @@ public class FrmLogIn extends JFrame {
         authenticating = true;
         lblError.setForeground(Ui.MUTED);
         lblError.setText("Verificando...");
-        // el hash PBKDF2 es intencionalmente lento: se calcula fuera del hilo de la interfaz
+
         new javax.swing.SwingWorker<User, Void>() {
             @Override
             protected User doInBackground() {

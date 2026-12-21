@@ -12,10 +12,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-/**
- * Base de las pantallas internas: encabezado (título + acciones) y utilidades
- * de exportación.
- */
 abstract class Pnl extends JPanel {
 
     protected final AppContext ctx;
@@ -56,9 +52,6 @@ abstract class Pnl extends JPanel {
 
     abstract void refresh();
 
-    /**
-     * Pide dónde guardar y devuelve el archivo (o null si se canceló).
-     */
     protected File chooseFile(String suggested, String ext) {
         JFileChooser fc = new JFileChooser();
         fc.setDialogTitle("Guardar " + ext.toUpperCase());
@@ -87,7 +80,6 @@ abstract class Pnl extends JPanel {
                 java.awt.Desktop.getDesktop().open(f);
             }
         } catch (Exception ignored) {
-            // abrir el archivo es opcional
         }
     }
 

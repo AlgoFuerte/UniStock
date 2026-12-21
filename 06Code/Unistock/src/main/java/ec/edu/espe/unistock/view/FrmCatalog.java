@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package ec.edu.espe.unistock.view;
 
 import java.awt.BorderLayout;
@@ -714,10 +710,6 @@ public class FrmCatalog extends javax.swing.JFrame {
 
     private Runnable onBack;
 
-    /**
-     * Permite mostrar esta pantalla dentro del menú principal en lugar de una
-     * ventana aparte.
-     */
     public void embed(Runnable onBack) {
         this.onBack = onBack;
         btnMainMenu.setVisible(false);

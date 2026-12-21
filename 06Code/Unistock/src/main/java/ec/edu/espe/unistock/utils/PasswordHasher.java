@@ -6,10 +6,6 @@ import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/**
- * Hash de contraseñas con PBKDF2-HMAC-SHA256 + sal aleatoria (solo JDK).
- * Formato guardado: pbkdf2$iteraciones$salBase64$hashBase64
- */
 public final class PasswordHasher {
 
     private static final String PREFIX = "pbkdf2$";
@@ -32,10 +28,6 @@ public final class PasswordHasher {
                 + "$" + Base64.getEncoder().encodeToString(key);
     }
 
-    /**
-     * Compara en tiempo constante. Si lo guardado aún es texto plano (datos
-     * antiguos), compara directo.
-     */
     public static boolean verify(String password, String stored) {
         if (password == null || stored == null) {
             return false;

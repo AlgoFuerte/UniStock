@@ -18,9 +18,6 @@ public class FrmRegisterProducts extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmRegisterProducts.class.getName());
 
-    /**
-     * Creates new form FrmRegisterProducts
-     */
     private final UniformController uniformController;
     private final StationeryController stationeryController;
     private final ProductController productController;

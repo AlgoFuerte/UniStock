@@ -39,10 +39,6 @@ public class UserController {
         migratePlainPasswords();
     }
 
-    /**
-     * Convierte a hash las contraseñas que estaban guardadas en texto plano
-     * (datos antiguos).
-     */
     private void migratePlainPasswords() {
         SimpleList<User> migrated = new SimpleList<>();
         boolean changed = false;

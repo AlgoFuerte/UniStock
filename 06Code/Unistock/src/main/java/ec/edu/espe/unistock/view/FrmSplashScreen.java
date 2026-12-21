@@ -9,9 +9,6 @@ public class FrmSplashScreen extends javax.swing.JFrame {
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmSplashScreen.class.getName());
     private javax.swing.Timer timer;
 
-    /**
-     * Creates new form FrmSplashScreen
-     */
     public FrmSplashScreen() {
         initComponents();
         timer = new javax.swing.Timer(5000, e -> {

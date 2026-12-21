@@ -21,10 +21,6 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.JTableHeader;
 
-/**
- * Estilo visual común de UniStock (colores, fuentes y componentes sin botones
- * tradicionales).
- */
 public final class Ui {
 
     public static final Color NAVY = new Color(10, 35, 81);
@@ -63,9 +59,6 @@ public final class Ui {
         return l;
     }
 
-    /**
-     * Tarjeta blanca con esquinas redondeadas y barra de acento opcional.
-     */
     public static class Card extends JPanel {
 
         private final Color accent;
@@ -95,9 +88,6 @@ public final class Ui {
         }
     }
 
-    /**
-     * Panel con degradado vertical.
-     */
     public static class Gradient extends JPanel {
 
         private final Color top;
@@ -117,10 +107,6 @@ public final class Ui {
         }
     }
 
-    /**
-     * Opción del menú lateral: texto que se resalta al pasar el mouse o al
-     * estar seleccionada.
-     */
     public static class NavItem extends JComponent {
 
         private final String text;
@@ -129,9 +115,6 @@ public final class Ui {
         private int indent = 18;
         private Boolean expanded;
 
-        /**
-         * Marca el elemento como grupo desplegable (muestra una flecha).
-         */
         public void setExpandable(boolean expanded) {
             this.expanded = expanded;
             repaint();
@@ -246,9 +229,6 @@ public final class Ui {
         return b;
     }
 
-    /**
-     * Texto clicable (enlace) para acciones como "Exportar PDF".
-     */
     public static JLabel link(String text, Color color, Runnable action) {
         JLabel l = new JLabel(text);
         l.setFont(BOLD);
@@ -274,9 +254,6 @@ public final class Ui {
         return l;
     }
 
-    /**
-     * Etiqueta redondeada tipo "chip".
-     */
     public static class Chip extends JLabel {
 
         private final Color bg;
@@ -301,9 +278,6 @@ public final class Ui {
         }
     }
 
-    /**
-     * Tabla moderna: encabezado azul, filas alternadas, sin cuadrícula.
-     */
     public static void styleTable(JTable table, int... rightAlignedColumns) {
         table.setRowHeight(32);
         table.setFont(BODY);
@@ -361,9 +335,6 @@ public final class Ui {
         return String.format(java.util.Locale.US, "$%.2f", v);
     }
 
-    /**
-     * Pinta un círculo con inicial (avatar).
-     */
     public static class Avatar extends JComponent {
 
         private final String initial;

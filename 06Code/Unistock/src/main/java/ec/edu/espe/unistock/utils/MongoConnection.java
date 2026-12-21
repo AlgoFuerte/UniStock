@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package ec.edu.espe.unistock.utils;
 
 import com.mongodb.ConnectionString;
@@ -70,7 +66,7 @@ public final class MongoConnection {
         database = null;
     }
 
-private static String readUri() {
+    private static String readUri() {
         String env = System.getenv(ENV_VAR);
         if (env != null && !env.isBlank()) {
             return env.trim();

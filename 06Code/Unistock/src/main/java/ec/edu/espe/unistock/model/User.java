@@ -22,10 +22,6 @@ public class User {
         this.role = role;
     }
 
-    /**
-     * La contraseña guardada es un hash PBKDF2; nunca se compara en texto plano
-     * (salvo datos antiguos).
-     */
     public boolean matchesCredentials(String username, String password) {
         return this.username.equals(username) && PasswordHasher.verify(password, this.password);
     }

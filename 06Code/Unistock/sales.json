@@ -1,256 +1,256 @@
 [
-  {
-    "id": 1,
-    "date": "2026-11-22T21:30",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 1,
-        "productName": "Uniforme Diario",
-        "category": "UNIFORM",
-        "unitPrice": 25,
-        "quantity": 2
-      }
-    ]
-  },
-  {
-    "id": 2,
-    "date": "2026-11-22T21:45",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 2,
-        "productName": "Cuaderno Universitario 100 hojas",
-        "category": "STATIONERY",
-        "unitPrice": 2.5,
-        "quantity": 4
-      },
-      {
-        "productId": 3,
-        "productName": "La Odisea",
-        "category": "STATIONERY",
-        "unitPrice": 15.59,
-        "quantity": 2
-      }
-    ]
-  },
-  {
-    "id": 3,
-    "date": "2026-11-22T22:00",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 4,
-        "productName": "Cuaderno Universitario 100 hojas",
-        "category": "STATIONERY",
-        "unitPrice": 2.5,
-        "quantity": 2
-      },
-      {
-        "productId": 5,
-        "productName": "Diccionario de Significados",
-        "category": "STATIONERY",
-        "unitPrice": 5.2,
-        "quantity": 2
-      }
-    ]
-  },
-  {
-    "id": 4,
-    "date": "2026-12-03T01:03:58.169281900",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 2,
-        "productName": "Camisa Polo",
-        "category": "UNIFORM",
-        "unitPrice": 12.0,
-        "quantity": 1
-      }
-    ]
-  },
-  {
-    "id": 5,
-    "date": "2026-12-03T01:13:04.557645300",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 1,
-        "productName": "camisa polo",
-        "category": "UNIFORM",
-        "unitPrice": 12.0,
-        "quantity": 6
-      }
-    ]
-  },
-  {
-    "id": 6,
-    "date": "2026-12-03T01:23:35.676092600",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 1,
-        "productName": "camisa polo",
-        "category": "UNIFORM",
-        "unitPrice": 12.0,
-        "quantity": 1
-      }
-    ]
-  },
-  {
-    "id": 7,
-    "date": "2026-12-03T01:26:26.565922200",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 2,
-        "productName": "Camisa Polo",
-        "category": "UNIFORM",
-        "unitPrice": 12.0,
-        "quantity": 1
-      }
-    ]
-  },
-  {
-    "id": 8,
-    "date": "2026-12-03T01:33:56.429515300",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 2,
-        "productName": "Camisa Polo",
-        "category": "UNIFORM",
-        "unitPrice": 12.0,
-        "quantity": 5
-      }
-    ]
-  },
-  {
-    "id": 9,
-    "date": "2026-12-03T01:37:07.221438200",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 1,
-        "productName": "camisa polo",
-        "category": "UNIFORM",
-        "unitPrice": 12.0,
-        "quantity": 1
-      }
-    ]
-  },
-  {
-    "id": 10,
-    "date": "2026-12-03T01:39:53.092837500",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 3,
-        "productName": "La Odisea",
-        "category": "STATIONERY",
-        "unitPrice": 15.59,
-        "quantity": 5
-      }
-    ]
-  },
-  {
-    "id": 11,
-    "date": "2026-12-03T01:43:28.108262400",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 3,
-        "productName": "La Odisea",
-        "category": "STATIONERY",
-        "unitPrice": 15.59,
-        "quantity": 5
-      }
-    ]
-  },
-  {
-    "id": 12,
-    "date": "2026-12-03T10:47:28.083207300",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 3,
-        "productName": "La Odisea",
-        "category": "STATIONERY",
-        "unitPrice": 15.59,
-        "quantity": 5
-      }
-    ]
-  },
-  {
-    "id": 13,
-    "date": "2026-12-03T10:47:49.675679700",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 3,
-        "productName": "La Odisea",
-        "category": "STATIONERY",
-        "unitPrice": 15.59,
-        "quantity": 3
-      }
-    ]
-  },
-  {
-    "id": 14,
-    "date": "2026-12-04T11:26:13.252557300",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 17,
-        "productName": "Globos dde colores",
-        "category": "STATIONERY",
-        "unitPrice": 0.15,
-        "quantity": 6
-      }
-    ]
-  },
-  {
-    "id": 15,
-    "date": "2026-12-09T14:29:39.997434600",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 12,
-        "productName": "Falda Gris",
-        "category": "UNIFORM",
-        "unitPrice": 13.5,
-        "quantity": 2
-      }
-    ]
-  },
-  {
-    "id": 16,
-    "date": "2026-12-09T14:31:20.506311900",
-    "sellerUsername": "admin",
-    "sellerRole": "ADMINISTRATOR",
-    "items": [
-      {
-        "productId": 18,
-        "productName": "Saco",
-        "category": "UNIFORM",
-        "unitPrice": 5.8,
-        "quantity": 3
-      }
-    ]
-  }
+    {
+        "id": 1,
+        "date": "2026-11-22T21:30",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 1,
+                "productName": "Uniforme Diario",
+                "category": "UNIFORM",
+                "unitPrice": 25,
+                "quantity": 2
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "date": "2026-11-22T21:45",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 2,
+                "productName": "Cuaderno Universitario 100 hojas",
+                "category": "STATIONERY",
+                "unitPrice": 2.5,
+                "quantity": 4
+            },
+            {
+                "productId": 3,
+                "productName": "La Odisea",
+                "category": "STATIONERY",
+                "unitPrice": 15.59,
+                "quantity": 2
+            }
+        ]
+    },
+    {
+        "id": 3,
+        "date": "2026-11-22T22:00",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 4,
+                "productName": "Cuaderno Universitario 100 hojas",
+                "category": "STATIONERY",
+                "unitPrice": 2.5,
+                "quantity": 2
+            },
+            {
+                "productId": 5,
+                "productName": "Diccionario de Significados",
+                "category": "STATIONERY",
+                "unitPrice": 5.2,
+                "quantity": 2
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "date": "2026-12-03T01:03:58.169281900",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 2,
+                "productName": "Camisa Polo",
+                "category": "UNIFORM",
+                "unitPrice": 12.0,
+                "quantity": 1
+            }
+        ]
+    },
+    {
+        "id": 5,
+        "date": "2026-12-03T01:13:04.557645300",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 1,
+                "productName": "camisa polo",
+                "category": "UNIFORM",
+                "unitPrice": 12.0,
+                "quantity": 6
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "date": "2026-12-03T01:23:35.676092600",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 1,
+                "productName": "camisa polo",
+                "category": "UNIFORM",
+                "unitPrice": 12.0,
+                "quantity": 1
+            }
+        ]
+    },
+    {
+        "id": 7,
+        "date": "2026-12-03T01:26:26.565922200",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 2,
+                "productName": "Camisa Polo",
+                "category": "UNIFORM",
+                "unitPrice": 12.0,
+                "quantity": 1
+            }
+        ]
+    },
+    {
+        "id": 8,
+        "date": "2026-12-03T01:33:56.429515300",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 2,
+                "productName": "Camisa Polo",
+                "category": "UNIFORM",
+                "unitPrice": 12.0,
+                "quantity": 5
+            }
+        ]
+    },
+    {
+        "id": 9,
+        "date": "2026-12-03T01:37:07.221438200",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 1,
+                "productName": "camisa polo",
+                "category": "UNIFORM",
+                "unitPrice": 12.0,
+                "quantity": 1
+            }
+        ]
+    },
+    {
+        "id": 10,
+        "date": "2026-12-03T01:39:53.092837500",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 3,
+                "productName": "La Odisea",
+                "category": "STATIONERY",
+                "unitPrice": 15.59,
+                "quantity": 5
+            }
+        ]
+    },
+    {
+        "id": 11,
+        "date": "2026-12-03T01:43:28.108262400",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 3,
+                "productName": "La Odisea",
+                "category": "STATIONERY",
+                "unitPrice": 15.59,
+                "quantity": 5
+            }
+        ]
+    },
+    {
+        "id": 12,
+        "date": "2026-12-03T10:47:28.083207300",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 3,
+                "productName": "La Odisea",
+                "category": "STATIONERY",
+                "unitPrice": 15.59,
+                "quantity": 5
+            }
+        ]
+    },
+    {
+        "id": 13,
+        "date": "2026-12-03T10:47:49.675679700",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 3,
+                "productName": "La Odisea",
+                "category": "STATIONERY",
+                "unitPrice": 15.59,
+                "quantity": 3
+            }
+        ]
+    },
+    {
+        "id": 14,
+        "date": "2026-12-04T11:26:13.252557300",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 17,
+                "productName": "Globos dde colores",
+                "category": "STATIONERY",
+                "unitPrice": 0.15,
+                "quantity": 6
+            }
+        ]
+    },
+    {
+        "id": 15,
+        "date": "2026-12-09T14:29:39.997434600",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 12,
+                "productName": "Falda Gris",
+                "category": "UNIFORM",
+                "unitPrice": 13.5,
+                "quantity": 2
+            }
+        ]
+    },
+    {
+        "id": 16,
+        "date": "2026-12-09T14:31:20.506311900",
+        "sellerUsername": "admin",
+        "sellerRole": "ADMINISTRATOR",
+        "items": [
+            {
+                "productId": 18,
+                "productName": "Saco",
+                "category": "UNIFORM",
+                "unitPrice": 5.8,
+                "quantity": 3
+            }
+        ]
+    }
 ]

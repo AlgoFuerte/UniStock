@@ -22,10 +22,6 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
-/**
- * Reporte de ventas: tabla con fecha, vendedor, subtotal, IVA y total + detalle
- * y exportación a PDF.
- */
 class PnlSales extends Pnl {
 
     private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("dd/MM/yyyy");
