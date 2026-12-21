@@ -1,5 +1,7 @@
 package ec.edu.espe.unistock.view;
 
+import ec.edu.espe.unistock.controller.StockAlertController;
+import ec.edu.espe.unistock.utils.SimpleList;
 import ec.edu.espe.unistock.model.Product;
 import ec.edu.espe.unistock.utils.PdfReport;
 import java.awt.BorderLayout;
@@ -27,7 +29,7 @@ class PnlLowStock extends Pnl {
     };
     private final JTable table = new JTable(model);
     private List<Product> shown = new ArrayList<>();
-
+    private final StockAlertController alertController = new StockAlertController(AppContext.LOW_STOCK_LIMIT);
     PnlLowStock(AppContext ctx) {
         super(ctx, "Stock Bajo", "Productos con menos de " + AppContext.LOW_STOCK_LIMIT + " unidades");
         configureActions();
@@ -124,10 +126,15 @@ class PnlLowStock extends Pnl {
     void refresh() {
         shown = ctx.lowStock();
         model.setRowCount(0);
+
+        SimpleList<Product> lowList = new SimpleList<>();
         for (Product p : shown) {
+            lowList.add(p);
             model.addRow(new Object[]{p.getId(), p.getName(), p.getCategory().getLabel(), p.getDetails(),
                 p.getStock(), AppContext.stockState(p.getStock())});
         }
+
+        alertController.saveAlertLog(lowList);
     }
 
     private void exportPdf() {
